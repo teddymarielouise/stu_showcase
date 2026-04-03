@@ -1,0 +1,122 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Hôte : 127.0.0.1:3306
+-- Généré le : mar. 17 mars 2026 à 17:34
+-- Version du serveur : 8.2.0
+-- Version de PHP : 8.2.13
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de données : `php-pdo-init`
+--
+CREATE DATABASE IF NOT EXISTS `portfolio` DEFAULT CHARACTER SET utf8mb3 COLLATE utf8mb3_unicode_ci;
+USE `portfolio`;
+  
+
+-- --------------------------------------------------------
+-- Table `portfolio`.`users`
+--
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT NOT NULL UNIQUE AUTO_INCREMENT,
+  `firstName` VARCHAR(45) NOT NULL,
+  `lastName` VARCHAR(45) NOT NULL,
+  `email` VARCHAR(45) NOT NULL,
+  `password` VARCHAR(255) NOT NULL,
+  `role` INT NOT NULL,
+  `formation` varchar(255),
+  `goal` varchar(255),
+  PRIMARY KEY (`id`))
+ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `image` (
+  `image_id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `image_path` VARCHAR(255) NOT NULL,
+  PRIMARY KEY (`image_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+)
+ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `projects` (
+  `project_id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `description` TEXT NOT NULL,
+  `image` VARCHAR(255) NOT NULL,
+  `constraints` TEXT NOT NULL,
+  `technologies` TEXT NOT NULL,
+  PRIMARY KEY (`project_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+)
+ENGINE = InnoDB;
+
+CREATE TABLE portfolio (
+  portfolio_id INT NOT NULL AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  user_name VARCHAR(255) NOT NULL,
+  short_description TEXT NOT NULL,
+  description TEXT NOT NULL,
+  PRIMARY KEY (portfolio_id),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+)
+ENGINE=InnoDB;
+
+
+CREATE TABLE link (
+  link_id INT AUTO_INCREMENT PRIMARY KEY,
+  portfolio_id INT,
+  url VARCHAR(255),
+  type VARCHAR(50),
+  FOREIGN KEY (portfolio_id) REFERENCES portfolio(portfolio_id) ON DELETE CASCADE
+)
+ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `contact` (
+  `contact_id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `email` VARCHAR(255) NOT NULL,
+  `message` TEXT NOT NULL,
+  PRIMARY KEY (`contact_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+)
+ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `experiences` (
+  `experience_id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `company_name` VARCHAR(255),
+  `description` TEXT,
+  `position` VARCHAR(255),
+  `start_date` DATE,
+  `end_date` DATE, 
+  PRIMARY KEY (`experience_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+)
+ENGINE = InnoDB;
+
+CREATE TABLE IF NOT EXISTS `skills` (
+  `skill_id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `competence_name` VARCHAR(255),
+  `category` VARCHAR(255),
+  PRIMARY KEY (`skill_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+)
+ENGINE = InnoDB;
+
+
+--------------------------------------------------------
+-- Contraintes pour les tables exportées
+--
+

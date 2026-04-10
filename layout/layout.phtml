@@ -10,7 +10,6 @@
     <nav>
     <a href="index.php"><img src="logo.png" alt="Logo du site"></a>
     <a href="index.php">Nom du site</a>
-    <a href="registerPage.php">Se connecter</a>
     <?php if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true): ?>
         <a href="loginPage.php">Se connecter</a>
     <?php endif; ?>

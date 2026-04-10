@@ -68,50 +68,50 @@ CREATE TABLE IF NOT EXISTS `portfolio` (
   `short_description` TEXT NOT NULL,
   `description` TEXT NOT NULL,
   PRIMARY KEY (`id_portfolio`),
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id_user`) ON DELETE CASCADE
 )
 ENGINE=InnoDB;
 
 
 CREATE TABLE link (
-  `link_id` INT AUTO_INCREMENT PRIMARY KEY,
+  `id_link` INT AUTO_INCREMENT PRIMARY KEY,
   `portfolio_id` INT,
   `url` VARCHAR(255),
   `type` VARCHAR(50),
-  FOREIGN KEY (portfolio_id) REFERENCES portfolio(id) ON DELETE CASCADE
+  FOREIGN KEY (`portfolio_id`) REFERENCES `portfolio`(`id_portfolio`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `contact` (
-  `contact_id` INT NOT NULL AUTO_INCREMENT,
+  `id_contact` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `email` VARCHAR(255) NOT NULL,
   `message` TEXT NOT NULL,
-  PRIMARY KEY (`contact_id`),
-  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+  PRIMARY KEY (`id_contact`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id_user`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 
-CREATE TABLE IF NOT EXISTS `experiences` (
-  `experience_id` INT NOT NULL AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS `experience` (
+  `id_experience` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `company_name` VARCHAR(255),
   `description` TEXT,
   `position` VARCHAR(255),
   `start_date` DATE,
   `end_date` DATE, 
-  PRIMARY KEY (`experience_id`),
-  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+  PRIMARY KEY (`id_experience`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id_user`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `skills` (
-  `skill_id` INT NOT NULL AUTO_INCREMENT,
+  `id_skills` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `competence_name` VARCHAR(255),
   `category` VARCHAR(255),
-  PRIMARY KEY (`skill_id`),
-  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+  PRIMARY KEY (`id_skills`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id_user`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 

@@ -474,3 +474,223 @@ footer nav a:hover {
 .login-hero {
     padding-top : 50px;
 }
+
+
+/* --- Base et Réinitialisation --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #d4d9d97d; /* Gris bleuté clair */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Header --- */
+header {
+    background: linear-gradient(90deg, #ac8aef, #1f3c95); /* Dégradé violet/bleu */
+    padding: 15px 40px;
+    display: flex;
+    justify-content: flex-start; /* Aligner à gauche */
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.placeholder-logo-img {
+    width: 50px;
+    height: 50px;
+    background-color: white;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cloud-small {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 20px;
+    height: 10px;
+    background-color: #e0f2f1;
+    border-radius: 10px;
+}
+
+.hills-small {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-color: #9ccc65;
+    border-radius: 8px 8px 0 0;
+}
+
+.site-name {
+    color: white;
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+/* --- Contenu Principal / Carte --- */
+.hero-register {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.register-card {
+    background-color: #ac8aef; /* Violet clair */
+    width: 100%;
+    max-width: 1000px; /* Carte plus large */
+    padding: 50px;
+    border-radius: 60px; /* Très grands arrondis */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.card-content {
+    display: flex;
+    gap: 40px;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* --- Formulaire (gauche) --- */
+.form-container {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000;
+}
+
+.form-group input {
+    width: 100%;
+    max-width: 450px; /* Limiter la largeur des inputs */
+    height: 45px;
+    border: none;
+    border-radius: 10px; /* Arrondis normaux */
+    background-color: #f5f5f5; /* Gris très clair */
+    padding: 0 15px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+}
+
+.form-group-submit {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.info-block {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.info-block i {
+    color: #888;
+}
+
+.btn-continueOval {
+    border: none;
+    cursor: pointer;
+    background-color: #ba8cff; /* Couleur de votre .btn-login */
+    color: black;
+    padding: 10px 40px;
+    border-radius: 50px; /* Ovale */
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background 0.3s;
+}
+
+.btn-continueOval:hover {
+    background-color: #a78bfa;
+}
+
+/* --- Zone d'image (droite) --- */
+.image-display-container {
+    width: 350px;
+    height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.placeholder-image-large {
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    border-radius: 40px; /* Grands arrondis */
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.blue-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #add8e6, #e0f7fa); /* Bleu ciel */
+}
+
+.large-cloud {
+    position: absolute;
+    top: 50px;
+    right: 50px;
+    width: 120px;
+    height: 60px;
+    background-color: white;
+    border-radius: 60px;
+    opacity: 0.9;
+}
+
+.large-hills {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background-color: #9ccc65; /* Vert collines */
+    border-radius: 40px 40px 0 0;
+}
+
+/* --- Footer --- */
+footer {
+    background: linear-gradient(90deg, #ac8aef, #1f3c95);
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: auto;
+}
+
+footer p {
+    font-size: 0.9rem;
+    color: white;
+}

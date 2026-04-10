@@ -1,0 +1,3 @@
+<?php
+
+include 'registerPage.phtml';

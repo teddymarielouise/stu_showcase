@@ -28,7 +28,7 @@ USE `portfolio`;
 -- Table `portfolio`.`users`
 --
 CREATE TABLE IF NOT EXISTS `users` (
-  `id` INT NOT NULL UNIQUE AUTO_INCREMENT,
+  `id_user` INT NOT NULL UNIQUE AUTO_INCREMENT,
   `firstName` VARCHAR(45) NOT NULL,
   `lastName` VARCHAR(45) NOT NULL,
   `email` VARCHAR(45) NOT NULL,
@@ -36,49 +36,49 @@ CREATE TABLE IF NOT EXISTS `users` (
   `role` INT NOT NULL,
   `formation` varchar(255),
   `goal` varchar(255),
-  PRIMARY KEY (`id`))
+  PRIMARY KEY (`id_user`))
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `image` (
-  `id` INT NOT NULL AUTO_INCREMENT,
+  `id_image` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `image_path` VARCHAR(255) NOT NULL,
-  PRIMARY KEY (`id`),
-  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+  PRIMARY KEY (`id_image`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id_user`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 
-CREATE TABLE IF NOT EXISTS `projects` (
-  `id` INT NOT NULL AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS `project` (
+  `id_project` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `description` TEXT NOT NULL,
   `image` VARCHAR(255) NOT NULL,
   `constraints` TEXT NOT NULL,
   `technologies` TEXT NOT NULL,
-  PRIMARY KEY (`id`),
+  PRIMARY KEY (`id_project`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `portfolio` (
-  `id` INT NOT NULL AUTO_INCREMENT,
+  `id_portfolio` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `user_name` VARCHAR(255) NOT NULL,
   `short_description` TEXT NOT NULL,
   `description` TEXT NOT NULL,
-  PRIMARY KEY (`id`),
+  PRIMARY KEY (`id_portfolio`),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 )
 ENGINE=InnoDB;
 
 
 CREATE TABLE link (
-  link_id INT AUTO_INCREMENT PRIMARY KEY,
-  portfolio_id INT,
-  url VARCHAR(255),
-  type VARCHAR(50),
-  FOREIGN KEY (portfolio_id) REFERENCES portfolio(portfolio_id) ON DELETE CASCADE
+  `link_id` INT AUTO_INCREMENT PRIMARY KEY,
+  `portfolio_id` INT,
+  `url` VARCHAR(255),
+  `type` VARCHAR(50),
+  FOREIGN KEY (portfolio_id) REFERENCES portfolio(id) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 

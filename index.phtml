@@ -1,11 +1,101 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title><?= htmlspecialchars($page_title) ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    
+    <header>
+        <div class="logo-container">
+            <div class="logo-img">
+                <a href="pages/index.php">
+                    <img src="logo.png" alt="Logo <?= htmlspecialchars($site_name) ?>">
+                </a>
+            </div>
+            <div class="site-name"><?= htmlspecialchars($site_name) ?></div>
+        </div>
+        <a href="pages/login.php" class="btn-login">Se connecter</a>
+    </header>
+    <main>
+        <section class="hero">
+            <div class="hero-bg-elements">
+                <div class="bg-portfolio left-1"></div>
+                <div class="bg-portfolio left-2"></div>
+                <div class="bg-portfolio right-1"></div>
+                <div class="bg-portfolio right-2"></div>
+            </div>
+            <h1>
+                Créez et partagez <br>
+                <span class="highlight">votre portfolio</span> facilement
+            </h1>
+            <p>
+                Présentez vos projets, compétences et expériences en quelques clics
+            </p>
+            <div class="action-buttons">
+                <a href="#portfolios" class="btn btn-outline">
+                    Voir les portfolios
+                </a>
+                <a href="pages/register.php" class="btn btn-solid">
+                    Créer votre portfolio
+                </a>
+            </div>
+        </section>
+        <section class="portfolio-list" id="portfolios">
+            <h2>Découvrez les portfolios de nos utilisateurs</h2>
+            <?php if (empty($portfolios)): ?>
+                <p>Aucun portfolio disponible pour le moment Brudda</p>
+            <?php else: ?>
+                <ul>
+                    <?php foreach ($portfolios as $portfolio): ?>
+                        <li>
+                            <a href="pages/portfolio.php?id=<?= htmlspecialchars($portfolio['id']) ?>">
+                                <?= htmlspecialchars($portfolio['name']) ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-header">
+                        <img src="hahi.jpg" alt="profile">
+                        <div>
+                            <h3>hahikaki</h3>
+                            <p class="formation">Formation</p>
+                        </div>
+                    </div>
+
+                    <p class="desc">
+                        Formation ..... <br>
+                        28 ans <br>
+                        Paris <br>
+                    </p>
+
+                    <div class="card-footer">
+                        <a href="#" class="btn-portfolio">Visitez mon portfolio</a>
+
+                        <div class="links">
+                            <a href="#">link 1</a>
+                            <a href="#">link 2</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($site_name) ?></p>
+        <nav>
+            <a href="pages/index.php">Accueil</a>
+            <a href="pages/index.php">Portfolios</a>
+            <a href="pages/login.php">Connexion</a>
+        </nav>
+    </footer>
 </body>
 </html>

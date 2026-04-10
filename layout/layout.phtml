@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $layoutTitle ?? 'Nom du site' ?></title>
+</head>
+<body>
+<header>
+    <nav>
+    <a href="index.php"><img src="logo.png" alt="Logo du site"></a>
+    <a href="index.php">Nom du site</a>
+    <a href="registerPage.php">Se connecter</a>
+    <?php if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true): ?>
+        <a href="loginPage.php">Se connecter</a>
+    <?php endif; ?>
+    <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
+        <a href="logout.php">Déconnexion</a>
+    <?php endif; ?>
+    
+    </nav>
+
+</header>
+<main>
+    <?= include $template . '.phtml'; ?>
+</main>
+
+<footer>
+    
+    <p>le footer</p>
+    
+</footer>
+</body>
+</html>

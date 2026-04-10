@@ -40,34 +40,34 @@ CREATE TABLE IF NOT EXISTS `users` (
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `image` (
-  `image_id` INT NOT NULL AUTO_INCREMENT,
+  `id` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `image_path` VARCHAR(255) NOT NULL,
-  PRIMARY KEY (`image_id`),
+  PRIMARY KEY (`id`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS `projects` (
-  `project_id` INT NOT NULL AUTO_INCREMENT,
+  `id` INT NOT NULL AUTO_INCREMENT,
   `user_id` INT NOT NULL,
   `title` VARCHAR(255) NOT NULL,
   `description` TEXT NOT NULL,
   `image` VARCHAR(255) NOT NULL,
   `constraints` TEXT NOT NULL,
   `technologies` TEXT NOT NULL,
-  PRIMARY KEY (`project_id`),
+  PRIMARY KEY (`id`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 
-CREATE TABLE portfolio (
-  portfolio_id INT NOT NULL AUTO_INCREMENT,
-  user_id INT NOT NULL,
-  user_name VARCHAR(255) NOT NULL,
-  short_description TEXT NOT NULL,
-  description TEXT NOT NULL,
-  PRIMARY KEY (portfolio_id),
+CREATE TABLE IF NOT EXISTS `portfolio` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `user_name` VARCHAR(255) NOT NULL,
+  `short_description` TEXT NOT NULL,
+  `description` TEXT NOT NULL,
+  PRIMARY KEY (`id`),
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 )
 ENGINE=InnoDB;

@@ -389,3 +389,88 @@ footer nav a:hover {
 }
 
 
+/* --- Styles spécifiques à la page de login basés sur votre charte --- */
+
+.login-card {
+    background-color: #ac8aef; /* Utilisation du violet de votre dégradé */
+    width: 100%;
+    max-width: 500px;
+    padding: 50px 40px;
+    border-radius: 40px; /* Arrondis larges comme sur l'image */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    margin-bottom: 30px;
+    z-index: 1;
+}
+
+.login-card h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #000;
+    margin-bottom: 40px;
+}
+
+.input-wrapper {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-label {
+    background-color: #f1f5f9; /* Couleur claire tirée de vos cards */
+    padding: 8px 25px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #2d3748;
+}
+
+.input-field {
+    width: 100%;
+    max-width: 350px;
+    height: 45px;
+    border: none;
+    border-radius: 25px;
+    background-color: #cbd5e1; /* Gris bleuté harmonisé */
+    padding: 0 20px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    text-align: center;
+}
+
+.login-submit {
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+    min-width: 180px;
+    background-color: #ba8cff; /* Couleur de votre .btn-login */
+}
+
+.registration-section {
+    text-align: center;
+    z-index: 1;
+}
+
+.registration-section p {
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    color: #4a5568;
+}
+
+.signup-link {
+    background-color: #888; /* Respect de la couleur grise du bouton bas de l'image */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    display: inline-block;
+}
+
+.signup-link:hover {
+    background-color: #666;
+    color: white;
+}
+
+.login-hero {
+    padding-top : 50px;
+}

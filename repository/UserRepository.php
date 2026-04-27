@@ -6,15 +6,23 @@ class UserRepository {
         $this->pdo = $pdo;
     }
 
-    /**
-     * Récupère un utilisateur par son email
-     */
+    // Vérifier si un utilisateur existe déjà
     public function findByEmail(string $email) {
-        $query = "SELECT * FROM users WHERE email = :email";
-        $stmt = $this->pdo->prepare($query);
-        $stmt->execute(['email' => $email]);
-        
-        // Retourne les données de l'utilisateur ou false s'il n'existe pas
+        $stmt = $this->pdo->prepare("SELECT * FROM users WHERE email = ?");
+        $stmt->execute([$email]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+
+    // Créer un nouvel utilisateur
+    public function create(string $prenom, string $email, string $password): bool {
+        // Hachage sécurisé du mot de passe
+        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+        $stmt = $this->pdo->prepare("INSERT INTO users (prenom, email, password) VALUES (:prenom, :email, :password)");
+        return $stmt->execute([
+            'prenom'   => $prenom,
+            'email'    => $email,
+            'password' => $hashedPassword
+        ]);
     }
 }

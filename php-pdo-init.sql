@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS `skills` (
 ENGINE = InnoDB;
 
 
---------------------------------------------------------
+-- ------------------------------------------------------
 -- Contraintes pour les tables exportées
 --
 

@@ -23,25 +23,31 @@
             <div class="bg-portfolio left-1"></div>
             <div class="bg-portfolio right-1"></div>
         </div>
-
-        <div class="login-card">
-            <h2>s’identifier</h2>
-            
-            <form>
-                <div class="input-wrapper">
-                    <label class="input-label">Saisissez votre adresse email</label>
-                    <input type="email" class="input-field" required>
-                </div>
-
-                <div class="input-wrapper">
-                    <label class="input-label">Saisissez votre mot de passe</label>
-                    <input type="password" class="input-field" required>
-                </div>
-
-                <button type="submit" class="btn btn-solid login-submit">connexion</button>
-            </form>
+<div class="login-card">
+    <h2>s’identifier</h2>
+    
+    <form action="loginPage.php" method="POST">
+        
+        <div class="input-wrapper">
+            <label class="input-label">Saisissez votre adresse email</label>
+            <input type="email" name="email" class="input-field" required>
         </div>
 
+        <div class="input-wrapper">
+            <label class="input-label">Saisissez votre mot de passe</label>
+            <input type="password" name="password" class="input-field" required>
+        </div>
+        
+        <?php if (isset($_SESSION['error'])): ?>
+            <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 10px; border-radius: 5px; background-color: #ffe6e6;">
+                <?= htmlspecialchars($_SESSION['error']) ?>
+            </div>
+            <?php unset($_SESSION['error']); ?>
+        <?php endif; ?>
+
+        <button type="submit" class="btn btn-solid login-submit">connexion</button>
+    </form>
+</div>
         <div class="registration-section">
             <p>Nouveau chez portfolia ?</p>
             <a href="registerPage.php" class="btn btn-outline signup-link">Crée votre compte portfolio</a>

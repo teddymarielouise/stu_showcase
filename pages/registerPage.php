@@ -7,10 +7,9 @@ $site_name = "Portfolia";
 $layoutTitle = "Inscription - " . $site_name;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Nettoyage élémentaire des espaces invisibles via trim()
-    $nom = trim($_POST['nom'] ?? '');
-    $prenom = trim($_POST['prenom'] ?? '');
-    $email = trim($_POST['email'] ?? '');
+    $nom = $_POST['nom'] ?? '';
+    $prenom = $_POST['prenom'] ?? '';
+    $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
     $passwordConfirm = $_POST['password_confirm'] ?? '';
 
@@ -40,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['error'] = "Cet email est déjà utilisé.";
         
     } else {
-        // --- TOUT EST OK -> INSCRIPTION ---
+        // --- INSCRIPTION ---
         if ($userRepo->create($nom, $prenom, $email, $password)) {
             $_SESSION['success'] = "Compte créé avec succès ! Connectez-vous.";
             header('Location: loginPage.php');

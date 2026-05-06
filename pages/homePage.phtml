@@ -1,4 +1,3 @@
-
     <main>
         <section class="hero">
             <div class="hero-bg-elements">
@@ -18,7 +17,7 @@
                 <a href="#portfolios" class="btn btn-outline">
                     Voir les portfolios
                 </a>
-                <a href="pages/register.php" class="btn btn-solid">
+                <a href="<?= BASE_URL ?>pages/register.php" class="btn btn-solid">
                     Créer votre portfolio
                 </a>
             </div>
@@ -31,7 +30,7 @@
                 <ul>
                     <?php foreach ($portfolios as $portfolio): ?>
                         <li>
-                            <a href="pages/portfolio.php?id=<?= htmlspecialchars($portfolio['id']) ?>">
+                            <a href="<?= BASE_URL ?>portfolio.php?id=<?= htmlspecialchars($portfolio['id']) ?>">
                                 <?= htmlspecialchars($portfolio['name']) ?>
                             </a>
                         </li>
@@ -41,7 +40,7 @@
             <div class="cards">
                 <div class="card">
                     <div class="card-header">
-                        <img src="../image/hahi.jpg" alt="profile">
+                        <img src="<?= BASE_URL ?>image/hahi.jpg" alt="profile">
                         <div>
                             <h3>hahikaki</h3>
                             <p class="formation">Formation</p>

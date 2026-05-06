@@ -1,27 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($layoutTitle ?? 'Nom du site') ?></title>
+    <title><?= htmlspecialchars($layoutTitle ?? 'Portfolia') ?></title>
         
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
 <header class="main-header">
     <div class="logo-container">
         <div class="logo-img">
-            <a href="<?= BASE_URL ?>pages/homePage.php">
-                <img src="image/logo.png" alt="Logo">
+            <a href="<?= BASE_URL ?>index.php">
+                <img src="<?= BASE_URL ?>image/logo.png" alt="Logo">
             </a>
         </div>
         <div class="site-name">
-            <a href="<?= BASE_URL ?>pages/homePage.php" style="text-decoration: none; color: white;">
+            <a href="<?= BASE_URL ?>index.php" style="text-decoration: none; color: white;">
                 <?= htmlspecialchars($site_name) ?>
             </a>
         </div>
@@ -35,18 +32,19 @@
         <?php endif; ?>
     </div>
 </header>
+
 <main>
-    <?= include $template . '.phtml'; ?>
+    <?php include __DIR__ . '/../pages/' . $template . '.phtml'; ?>
 </main>
 
-    <footer>
-        <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($site_name) ?></p>
-        <nav>
-            <a href="<?= BASE_URL ?>pages/homePage.php">Accueil</a>
-            <a href="<?= BASE_URL ?>pages/homePage.php#portfolios">Portfolios</a>
-            <a href="<?= BASE_URL ?>pages/homePage.php#contact">Contact</a>
-            <a href="<?= BASE_URL ?>pages/loginPage.php">Connexion</a>
-        </nav>
-    </footer>
+<footer>
+    <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($site_name) ?></p>
+    <nav>
+        <a href="<?= BASE_URL ?>index.php">Accueil</a>
+        <a href="<?= BASE_URL ?>index.php#portfolios">Portfolios</a>
+        <a href="<?= BASE_URL ?>index.php#contact">Contact</a>
+        <a href="<?= BASE_URL ?>pages/loginPage.php">Connexion</a>
+    </nav>
+</footer>
 </body>
 </html>

@@ -5,6 +5,7 @@ require_once '../repository/UserRepository.php';
 
 $site_name = "Portfolia";
 $layoutTitle = "Connexion - " . $site_name; 
+$template = 'loginPage';
 
 if (isset($_POST['email']) && isset($_POST['password'])) {
     $email = $_POST['email'];

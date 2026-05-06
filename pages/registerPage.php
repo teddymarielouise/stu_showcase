@@ -3,12 +3,18 @@ session_start();
 require_once '../database.php';
 require_once '../repository/UserRepository.php';
 
+$template = 'registerPage'; // Le chemin vers le contenu
+$site_name = "Portfolia";
+$layoutTitle = "Inscription - " . $site_name;
+
+include '../layout/layout.phtml'; // On appelle le layout qui inclura registerPage.phtml
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $prenom = $_POST['prenom'] ?? '';
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
     $passwordConfirm = $_POST['password_confirm'] ?? '';
-
+    
     $userRepo = new UserRepository($pdo);
 
     // --- VALIDATIONS ---
@@ -31,8 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    header('Location: registerPage.php');
-    exit();
-}
+    // En cas d'erreur, on reste sur la page d'inscription et on affiche le message
+    header('Location: "' . BASE_URL . 'pages/registerPage.php"');}
 
-include 'registerPage.phtml';
+

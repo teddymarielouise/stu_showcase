@@ -14,15 +14,15 @@ class UserRepository {
     }
 
     // Créer un nouvel utilisateur
-    public function create(string $prenom, string $email, string $password): bool {
-        // Hachage sécurisé du mot de passe
-        $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+    public function create(string $nom, string $prenom, string $email, string $password): bool {
+    $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-        $stmt = $this->pdo->prepare("INSERT INTO users (prenom, email, password) VALUES (:prenom, :email, :password)");
-        return $stmt->execute([
-            'prenom'   => $prenom,
-            'email'    => $email,
-            'password' => $hashedPassword
-        ]);
-    }
+    $stmt = $this->pdo->prepare("INSERT INTO users (nom, prenom, email, password) VALUES (:nom, :prenom, :email, :password)");
+    return $stmt->execute([
+        'nom'      => $nom,
+        'prenom'   => $prenom,
+        'email'    => $email,
+        'password' => $hashedPassword
+    ]);
+}
 }

@@ -3,31 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $layoutTitle ?? 'Nom du site' ?></title>
+    <title><?= htmlspecialchars($layoutTitle ?? 'Nom du site') ?></title>
+        
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
 </head>
 <body>
-<header>
-    <nav>
-    <a href="index.php"><img src="logo.png" alt="Logo du site"></a>
-    <a href="index.php">Nom du site</a>
-    <?php if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true): ?>
-        <a href="loginPage.php">Se connecter</a>
-    <?php endif; ?>
-    <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
-        <a href="logout.php">Déconnexion</a>
-    <?php endif; ?>
-    
-    </nav>
+<header class="main-header">
+    <div class="logo-container">
+        <div class="logo-img">
+            <a href="index.php">
+                <img src="image/logo.png" alt="Logo">
+            </a>
+        </div>
+        <div class="site-name"><?= htmlspecialchars($site_name) ?></div>
+    </div>
 
+    <div class="auth-container">
+        <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
+            <a href="pages/logout.php" class="btn-login">Déconnexion</a>
+        <?php else: ?>
+            <a href="pages/loginPage.php" class="btn-login">Se connecter</a>
+        <?php endif; ?>
+    </div>
 </header>
 <main>
     <?= include $template . '.phtml'; ?>
 </main>
 
-<footer>
-    
-    <p>le footer</p>
-    
-</footer>
+    <footer>
+        <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($site_name) ?></p>
+        <nav>
+            <a href="index.php">Accueil</a>
+            <a href="pages/homePage.php#portfolios">Portfolios</a>
+            <a href="pages/loginPage.php">Connexion</a>
+        </nav>
+    </footer>
 </body>
 </html>

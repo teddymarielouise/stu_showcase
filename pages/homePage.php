@@ -1,4 +1,8 @@
 <?php 
 
-include 'pages/homePage.phtml'; 
-$template = 'homePage.phtml';
+$site_name = "Portfolia";
+$layoutTitle = "Accueil - " . $site_name;
+
+require 'layout/layout.phtml';
+
+?>

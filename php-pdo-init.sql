@@ -61,24 +61,24 @@ CREATE TABLE IF NOT EXISTS `projects` (
 )
 ENGINE = InnoDB;
 
-CREATE TABLE portfolio (
-  portfolio_id INT NOT NULL AUTO_INCREMENT,
-  user_id INT NOT NULL,
-  user_name VARCHAR(255) NOT NULL,
-  short_description TEXT NOT NULL,
-  description TEXT NOT NULL,
-  PRIMARY KEY (portfolio_id),
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+CREATE TABLE `portfolio` (
+  `portfolio_id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `user_name` VARCHAR(255) NOT NULL,
+  `short_description` TEXT NOT NULL,
+  `description` TEXT NOT NULL,
+  PRIMARY KEY (`portfolio_id`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 )
 ENGINE=InnoDB;
 
 
-CREATE TABLE link (
-  link_id INT AUTO_INCREMENT PRIMARY KEY,
-  portfolio_id INT,
-  url VARCHAR(255),
-  type VARCHAR(50),
-  FOREIGN KEY (portfolio_id) REFERENCES portfolio(portfolio_id) ON DELETE CASCADE
+CREATE TABLE `link` (
+  `link_id` INT AUTO_INCREMENT PRIMARY KEY,
+  `portfolio_id` INT,
+  `url` VARCHAR(255),
+  `type` VARCHAR(50),
+  FOREIGN KEY (`portfolio_id`) REFERENCES `portfolio`(`portfolio_id`) ON DELETE CASCADE
 )
 ENGINE = InnoDB;
 

@@ -1,27 +1,4 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($page_title) ?></title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-</head>
 
-<body>
-    <header>
-        <div class="logo-container">
-            <div class="logo-img">
-                <a href="pages/index.php">
-                    <img src="logo.png" alt="Logo <?= htmlspecialchars($site_name) ?>">
-                </a>
-            </div>
-            <div class="site-name"><?= htmlspecialchars($site_name) ?></div>
-        </div>
-        <a href="pages/loginPage.php" class="btn-login">Se connecter</a>
-    </header>
     <main>
         <section class="hero">
             <div class="hero-bg-elements">
@@ -89,13 +66,3 @@
             </div>
         </section>
     </main>
-    <footer>
-        <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($site_name) ?></p>
-        <nav>
-            <a href="pages/index.php">Accueil</a>
-            <a href="pages/index.php">Portfolios</a>
-            <a href="pages/login.php">Connexion</a>
-        </nav>
-    </footer>
-</body>
-</html>

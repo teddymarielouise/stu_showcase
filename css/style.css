@@ -8,6 +8,12 @@ html {
     font-family: 'Inter', sans-serif;
 }
 
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
 body {
     background-color: #d4d9d97d; 
     min-height: 100vh; 
@@ -16,18 +22,20 @@ body {
 }
 
 header {
-    background: linear-gradient(90deg, #ac8aef, #1f3c95); 
-    padding: 15px 40px; 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    background: linear-gradient(90deg, #ac8aef, #1f3c95);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    width: 100%; /* S'assure que le header prend toute la largeur */
+    min-height: 80px; /* Force une hauteur minimale si nécessaire */
 }
 
 .logo-container {
-    display: flex; 
-    align-items: center; 
-    gap: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Espace entre le logo et le texte */
 }
 
 .logo-img img {

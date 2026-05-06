@@ -16,18 +16,22 @@
 <header class="main-header">
     <div class="logo-container">
         <div class="logo-img">
-            <a href="index.php">
+            <a href="<?= BASE_URL ?>pages/homePage.php">
                 <img src="image/logo.png" alt="Logo">
             </a>
         </div>
-        <div class="site-name"><?= htmlspecialchars($site_name) ?></div>
+        <div class="site-name">
+            <a href="<?= BASE_URL ?>pages/homePage.php" style="text-decoration: none; color: white;">
+                <?= htmlspecialchars($site_name) ?>
+            </a>
+        </div>
     </div>
 
     <div class="auth-container">
         <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
-            <a href="pages/logout.php" class="btn-login">Déconnexion</a>
+            <a href="<?= BASE_URL ?>pages/logout.php" class="btn-login">Déconnexion</a>
         <?php else: ?>
-            <a href="pages/loginPage.php" class="btn-login">Se connecter</a>
+            <a href="<?= BASE_URL ?>pages/loginPage.php" class="btn-login">Se connecter</a>
         <?php endif; ?>
     </div>
 </header>
@@ -38,9 +42,10 @@
     <footer>
         <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($site_name) ?></p>
         <nav>
-            <a href="index.php">Accueil</a>
-            <a href="pages/homePage.php#portfolios">Portfolios</a>
-            <a href="pages/loginPage.php">Connexion</a>
+            <a href="<?= BASE_URL ?>pages/homePage.php">Accueil</a>
+            <a href="<?= BASE_URL ?>pages/homePage.php#portfolios">Portfolios</a>
+            <a href="<?= BASE_URL ?>pages/homePage.php#contact">Contact</a>
+            <a href="<?= BASE_URL ?>pages/loginPage.php">Connexion</a>
         </nav>
     </footer>
 </body>

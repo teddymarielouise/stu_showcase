@@ -21,21 +21,19 @@ body {
     flex-direction: column; 
 }
 
-header {
-    background: linear-gradient(90deg, #ac8aef, #1f3c95);
-    padding: 15px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    width: 100%; /* S'assure que le header prend toute la largeur */
-    min-height: 80px; /* Force une hauteur minimale si nécessaire */
+.main-header {
+    display: flex; /* Active le mode Flexbox */
+    justify-content: space-between; /* Pousse les éléments aux deux extrémités */
+    align-items: center; /* Aligne verticalement le logo et le bouton */
+    width: 100%; /* S'assure que le header prend tout l'écran */
+    padding: 15px 40px; /* Conserve vos marges internes */
+    box-sizing: border-box; /* Évite que le padding n'agrandisse la largeur au-delà de 100% */
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 15px; /* Espace entre le logo et le texte */
+    gap: 15px; /* Espace entre l'image du logo et le texte */
 }
 
 .logo-img img {

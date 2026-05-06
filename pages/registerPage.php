@@ -4,6 +4,7 @@ require_once '../database.php';
 require_once '../repository/UserRepository.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nom = $_POST['nom'] ?? '';
     $prenom = $_POST['prenom'] ?? '';
     $email = $_POST['email'] ?? '';
     $password = $_POST['password'] ?? '';
@@ -22,7 +23,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['error'] = "Cet email est déjà utilisé.";
     } else {
         // --- INSCRIPTION ---
-        if ($userRepo->create($prenom, $email, $password)) {
+        if ($userRepo->create($nom, $prenom, $email, $password)) {
             $_SESSION['success'] = "Compte créé avec succès ! Connectez-vous.";
             header('Location: loginPage.php');
             exit();

@@ -26,7 +26,7 @@
 
     <div class="auth-container">
         <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
-            <a href="<?= BASE_URL ?>pages/logout.php" class="btn-login">Déconnexion</a>
+            <a href="<?= BASE_URL ?>pages/logoutPage.php" class="btn-login">Déconnexion</a>
         <?php else: ?>
             <a href="<?= BASE_URL ?>pages/loginPage.php" class="btn-login">Se connecter</a>
         <?php endif; ?>
@@ -43,7 +43,11 @@
         <a href="<?= BASE_URL ?>index.php">Accueil</a>
         <a href="<?= BASE_URL ?>index.php#portfolios">Portfolios</a>
         <a href="<?= BASE_URL ?>index.php#contact">Contact</a>
-        <a href="<?= BASE_URL ?>pages/loginPage.php">Connexion</a>
+        <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
+            <a href="<?= BASE_URL ?>pages/logoutPage.php" >Déconnexion</a>
+        <?php else: ?>
+            <a href="<?= BASE_URL ?>pages/loginPage.php" >Se connecter</a>
+        <?php endif; ?>
     </nav>
 </footer>
 </body>

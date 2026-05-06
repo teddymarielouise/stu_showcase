@@ -1,52 +1,61 @@
-    <main class="hero-register">
-        <div class="register-card">
-            <div class="card-content">
+<main class="hero-register">
+    <div class="register-card">
+        <div class="card-content">
+            
+            <div class="form-container">
                 
-                <div class="form-container">
-                    <form action="registerPage.php" method="post">
-                        <div class="form-group">
-                            <label>Votre nom</label>
-                            <input type="text" name="nom" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Votre prénom</label>
-                            <input type="text" name="prenom" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Votre email</label>
-                            <input type="email" name="email" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Mot de passe</label>
-                            <input type="password" name="password" required>
-                            <div class="info-block">
-                                <i class="fas fa-info-circle"></i>
-                                <span>Les mots de passe doivent au moins avoir 8 caractères.</span>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Entrez à nouveau votre mot de passe</label>
-                            <input type="password" name="password_confirm" required>
-                        </div>
-
-                        <div class="form-group-submit">
-                            <button type="submit" class="btn-continueOval">continuer</button>
-                        </div>
-                    </form>
-                </div>
-
-                <div class="image-display-container">
-                    <div class="placeholder-image-large">
-                        <div class="blue-background"></div>
-                        <div class="large-cloud"></div>
-                        <div class="large-hills"></div>
+                <?php if (isset($_SESSION['error'])): ?>
+                    <div style="color: #721c24; border: 1px solid #f5c6cb; padding: 12px; margin-bottom: 20px; border-radius: 8px; background-color: #f8d7da; font-weight: 600;">
+                        <?= htmlspecialchars($_SESSION['error']) ?>
                     </div>
-                </div>
+                    <?php unset($_SESSION['error']); ?>
+                <?php endif; ?>
 
+                <form action="<?= BASE_URL ?>pages/registerPage.php" method="post">
+                    
+                    <div class="form-group">
+                        <label>Votre nom</label>
+                        <input type="text" name="nom" required value="<?= htmlspecialchars($_POST['nom'] ?? '') ?>">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Votre prénom</label>
+                        <input type="text" name="prenom" required value="<?= htmlspecialchars($_POST['prenom'] ?? '') ?>">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Votre email</label>
+                        <input type="email" name="email" required value="<?= htmlspecialchars($_POST['email'] ?? '') ?>">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mot de passe</label>
+                        <input type="password" name="password" required>
+                        <div class="info-block">
+                            <i class="fas fa-info-circle"></i>
+                            <span style="font-size: 0.85rem; color: #4a5568;">Critères : Minimum 8 caractères, 1 majuscule, 1 minuscule, 1 chiffre et 1 symbole.</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Entrez à nouveau votre mot de passe</label>
+                        <input type="password" name="password_confirm" required>
+                    </div>
+
+                    <div class="form-group-submit">
+                        <button type="submit" class="btn-continueOval">continuer</button>
+                    </div>
+                </form>
             </div>
+
+            <div class="image-display-container">
+                <div class="placeholder-image-large">
+                    <div class="blue-background"></div>
+                    <div class="large-cloud"></div>
+                    <div class="large-hills"></div>
+                </div>
+            </div>
+
         </div>
-    </main>
+    </div>
+</main>

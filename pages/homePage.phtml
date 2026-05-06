@@ -22,46 +22,52 @@
                 </a>
             </div>
         </section>
-        <section class="portfolio-list" id="portfolios">
-            <h2>Découvrez les portfolios de nos utilisateurs</h2>
-            <?php if (empty($portfolios)): ?>
-                <p>Aucun portfolio disponible pour le moment Brudda</p>
+<section class="portfolio-list" id="portfolios">
+        <h2>Découvrez les portfolios de nos utilisateurs</h2>
+
+        <form method="GET" action="<?= BASE_URL ?>pages/homePage.php" style="margin: 30px auto; text-align: center;">
+            <label for="formation" style="font-weight: 700; color: #2d3748; margin-right: 10px;">
+                Filtrer par formation :
+            </label>
+            <select name="formation" id="formation" onchange="this.form.submit()" style="padding: 10px 20px; border-radius: 50px; border: 2px solid #c4b5fd; background: white; font-weight: 600; color: #2d3748; outline: none; cursor: pointer;">
+                <option value="">Toutes les formations</option>
+                <?php foreach ($formations as $f): ?>
+                    <option value="<?= htmlspecialchars($f) ?>" <?= $selected_formation === $f ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($f) ?>"
+                    </option>
+                <?php endforeach; ?>
+            </select>
+        </form>
+
+        <div class="cards">
+            <?php if (empty($portfolio)): ?>
+                <p style="grid-column: 1/-1; font-weight: 600; color: #4a5568;">
+                    Aucun portfolio crée dans cette formation pour le moment.
+                </p>
             <?php else: ?>
-                <ul>
-                    <?php foreach ($portfolios as $portfolio): ?>
-                        <li>
-                            <a href="<?= BASE_URL ?>portfolio.php?id=<?= htmlspecialchars($portfolio['id']) ?>">
-                                <?= htmlspecialchars($portfolio['name']) ?>
-                            </a>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
+                <?php foreach ($users as $user): ?>
+                    <div class="card">
+                        <div class="card-header">
+                            <img src="<?= BASE_URL ?>image/hahi.jpg" alt="profile">
+                            <div>
+                                <h3><?= htmlspecialchars($user['firstName'] . ' ' . $user['lastName']) ?></h3>
+                                <p class="formation"><?= htmlspecialchars($user['formation']) ?></p>
+                            </div>
+                        </div>
+
+                        <p class="desc">
+                            <?= htmlspecialchars($user['goal'] ?? 'Pas d\'objectif professionnel spécifié.') ?>
+                        </p>
+
+                        <div class="card-footer">
+                            <a href="#" class="btn-portfolio">Visitez mon portfolio</a>
+                            <div class="links">
+                                <a href="mailto:<?= htmlspecialchars($user['email']) ?>">Contact</a>
+                            </div>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             <?php endif; ?>
-            <div class="cards">
-                <div class="card">
-                    <div class="card-header">
-                        <img src="<?= BASE_URL ?>image/hahi.jpg" alt="profile">
-                        <div>
-                            <h3>hahikaki</h3>
-                            <p class="formation">Formation</p>
-                        </div>
-                    </div>
-
-                    <p class="desc">
-                        Formation ..... <br>
-                        28 ans <br>
-                        Paris <br>
-                    </p>
-
-                    <div class="card-footer">
-                        <a href="#" class="btn-portfolio">Visitez mon portfolio</a>
-
-                        <div class="links">
-                            <a href="#">link 1</a>
-                            <a href="#">link 2</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+        </div>
+    </section>
     </main>

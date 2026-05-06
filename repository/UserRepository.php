@@ -33,3 +33,26 @@ class UserRepository {
         ]);
     }
 }
+
+
+// Récupérer toutes les formations uniques et non vides existantes en BDD
+public function getDistinctFormations(): array {
+    $stmt = $this->pdo->query("SELECT DISTINCT formation FROM users WHERE formation IS NOT NULL AND formation != ''");
+    return $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
+
+// Récupérer les utilisateurs (filtrés ou non par formation)
+public function findAllWithPortfolio(string $formation = ''): array {
+    $sql = "SELECT * FROM users WHERE formation IS NOT NULL AND formation != ''";
+    $params = [];
+
+    // Si une formation spécifique est demandée, on applique le filtre de manière sécurisée
+    if (!empty($formation)) {
+        $sql .= " AND formation = :formation";
+        $params['formation'] = $formation;
+    }
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute($params);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}

@@ -7,6 +7,11 @@ $site_name = "Portfolia";
 $layoutTitle = "Inscription - " . $site_name;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
+        $_SESSION['error'] = "Erreur de sécurité. Veuillez soumettre le formulaire à nouveau.";
+        header('Location: registerPage.php');
+        exit();
+    }
     $nom = $_POST['nom'] ?? '';
     $prenom = $_POST['prenom'] ?? '';
     $email = $_POST['email'] ?? '';
@@ -16,10 +21,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $userRepo = new UserRepository($pdo);
 
     // --- STRATÉGIE DE SÉCURITÉ & VALIDATIONS ---
-    
+    if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
     // 1. Vérification des champs vides
     if (empty($nom) || empty($prenom) || empty($email) || empty($password)) {
         $_SESSION['error'] = "Tous les champs sont obligatoires.";
+
         
     // 2. Validation du format de l'adresse email
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {

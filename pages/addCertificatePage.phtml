@@ -1,0 +1,33 @@
+<main style="padding: 40px; max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; align-items: center; margin-bottom: 30px;">
+        <h1 style="font-size: 2.2rem; text-align: center; color: #2d3748;">Ajouter un certificat</h1>
+        <a href="dashboard.php" class="btn btn-outline" style="padding: 10px 20px; margin-left: auto; font-size: 0.95rem; border-radius: 15px; text-decoration: none;">Retour</a>
+    </div>
+
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <?php if (!empty($error)): ?>
+            <div style="background: #fef2f2; color: #b91c1c; padding: 12px; border-radius: 10px; margin-bottom: 20px;">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="addCertificate.php" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Titre du certificat</label>
+                <input type="text" name="title" required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Image du certificat (Obligatoire)</label>
+                <input type="file" name="image" accept="image/*" required style="width: 100%; padding: 10px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Description courte</label>
+                <textarea name="description" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; height: 100px; resize: vertical;"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-solid" style="padding: 15px; border-radius: 12px; font-size: 1.1rem; margin-top: 10px;">Enregistrer le certificat</button>
+        </form>
+    </div>
+</main>

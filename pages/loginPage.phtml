@@ -1,35 +1,32 @@
-<main class="hero login-hero">
-        <div class="hero-bg-elements">
-            <div class="bg-portfolio left-1"></div>
-            <div class="bg-portfolio right-1"></div>
-        </div>
-<div class="login-card">
-    <h2>s’identifier</h2>
-    
-    <form action="loginPage.php" method="POST">
-        
-        <div class="input-wrapper">
-            <label class="input-label">Saisissez votre adresse email</label>
-            <input type="email" name="email" class="input-field" required>
+<main style="display: flex; margin-top: 30px; margin-bottom: 30px; justify-content: center; align-items: center; min-height: 70vh; padding: 20px;">
+    <div style="background: white; padding: 79px; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 450px; border: 1px solid #f1f5f9;">
+        <div style="text-align: center; margin-bottom: 30px;">
+            <h1 style="font-size: 2rem; color: #2d3748; margin-bottom: 10px;">Bon retour !</h1>
+            <p style="color: #718096;">Connectez-vous pour gérer votre portfolio</p>
         </div>
 
-        <div class="input-wrapper">
-            <label class="input-label">Saisissez votre mot de passe</label>
-            <input type="password" name="password" class="input-field" required>
-        </div>
-        
-        <?php if (isset($_SESSION['error'])): ?>
-            <div style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 10px; border-radius: 5px; background-color: #ffe6e6;">
-                <?= htmlspecialchars($_SESSION['error']) ?>
+        <?php if (!empty($error)): ?>
+            <div style="background: #fef2f2; color: #b91c1c; padding: 12px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; text-align: center; border: 1px solid #fee2e2;">
+                <?= htmlspecialchars($error) ?>
             </div>
-            <?php unset($_SESSION['error']); ?>
         <?php endif; ?>
 
-        <button type="submit" class="btn btn-solid login-submit">connexion</button>
-    </form>
-    </div>
-        <div class="registration-section">
-            <p>Nouveau chez portfolia ?</p>
-            <a href="<?= BASE_URL ?>pages/registerPage.php" class="btn btn-outline signup-link">Crée votre compte portfolio</a>
+        <form action="loginPage.php" method="POST" style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Email</label>
+                <input type="email" name="email" required style="width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; font-size: 1rem;">
+            </div>
+            
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Mot de passe</label>
+                <input type="password" name="password" required style="width: 100%; padding: 12px 15px; border-radius: 12px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; font-size: 1rem;">
+            </div>
+
+            <button type="submit" class="btn btn-solid" style="width: 100%; padding: 15px; border-radius: 12px; margin-top: 10px; font-size: 1.1rem;">Se connecter</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 25px; font-size: 0.9rem; color: #718096;">
+            Pas encore de compte ? <a href="registerPage.php" style="color: #8b5cf6; text-decoration: none; font-weight: 700;">Inscrivez-vous ici</a>
         </div>
-    </main>
+    </div>
+</main>

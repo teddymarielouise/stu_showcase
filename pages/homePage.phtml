@@ -1,4 +1,4 @@
-    <main>
+<main>
         <section class="hero">
             <div class="hero-bg-elements">
                 <div class="bg-portfolio left-1"></div>
@@ -17,58 +17,58 @@
                 <a href="#portfolios" class="btn btn-outline">
                     Voir les portfolios
                 </a>
-                <a href="<?= BASE_URL ?>pages/register.php" class="btn btn-solid">
+                <a href="<?= BASE_URL ?>pages/registerPage.php" class="btn btn-solid">
                     Créer votre portfolio
                 </a>
             </div>
         </section>
-<section class="portfolio-list" id="portfolios">
-        <?php if (!isset($selected_formation)) $selected_formation = ''; ?>
-        <h2>Découvrez les portfolios de nos utilisateurs</h2>
+        <section class="portfolio-list" id="portfolios">
+            <?php if (!isset($selected_formation)) $selected_formation = ''; ?>
+            <h2>Découvrez les portfolios de nos utilisateurs</h2>
 
-        <form method="GET" action="<?= BASE_URL ?>pages/homePage.php" style="margin: 30px auto; text-align: center;">
-            <label for="formation" style="font-weight: 700; color: #2d3748; margin-right: 10px;">
-                Filtrer par formation :
-            </label>
-            <select name="formation" id="formation" onchange="this.form.submit()" style="padding: 10px 20px; border-radius: 50px; border: 2px solid #c4b5fd; background: white; font-weight: 600; color: #2d3748; outline: none; cursor: pointer;">
-                <option value="">Toutes les formations</option>
-                <?php if (isset($formations)): foreach ($formations as $f): ?>
-                    <option value="<?= htmlspecialchars($f) ?>" <?= $selected_formation === $f ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($f) ?>
-                    </option>
-                <?php endforeach; endif; ?>
-            </select>
-        </form>
+            <form method="GET" action="<?= BASE_URL ?>pages/homePage.php" style="margin: 30px auto; text-align: center;">
+                <label for="formation" style="font-weight: 700; color: #2d3748; margin-right: 10px;">
+                    Filtrer par formation :
+                </label>
+                <select name="formation" id="formation" onchange="this.form.submit()" style="padding: 10px 20px; border-radius: 50px; border: 2px solid #c4b5fd; background: white; font-weight: 600; color: #2d3748; outline: none; cursor: pointer;">
+                    <option value="">Toutes les formations</option>
+                    <?php if (isset($formations)): foreach ($formations as $f): ?>
+                        <option value="<?= htmlspecialchars($f) ?>" <?= $selected_formation === $f ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($f) ?>
+                        </option>
+                    <?php endforeach; endif; ?>
+                </select>
+            </form>
 
-        <div class="cards">
-            <?php if (empty($users)): ?>
-                <p style="grid-column: 1/-1; font-weight: 600; color: #4a5568;">
-                    Aucun portfolio crée dans cette formation pour le moment.
-                </p>
-            <?php else: ?>
-                <?php foreach ($users as $user): ?>
-                    <div class="card">
-                        <div class="card-header">
-                            <img src="<?= BASE_URL ?>image/hahi.jpg" alt="profile">
-                            <div>
-                                <h3><?= htmlspecialchars($user['firstName'] . ' ' . $user['lastName']) ?></h3>
-                                <p class="formation"><?= htmlspecialchars($user['formation']) ?></p>
+            <div class="cards">
+                <?php if (empty($users)): ?>
+                    <p style="grid-column: 1/-1; font-weight: 600; color: #4a5568;">
+                        Aucun portfolio crée dans cette formation pour le moment.
+                    </p>
+                <?php else: ?>
+                    <?php foreach ($users as $user): ?>
+                        <div class="card">
+                            <div class="card-header">
+                                <img src="<?= BASE_URL ?>image/hahi.jpg" alt="profile">
+                                <div>
+                                    <h3><?= htmlspecialchars($user['firstName'] . ' ' . $user['lastName']) ?></h3>
+                                    <p class="formation"><?= htmlspecialchars($user['formation']) ?></p>
+                                </div>
+                            </div>
+
+                            <p class="desc">
+                                <?= htmlspecialchars($user['goal'] ?? 'Pas d\'objectif professionnel spécifié.') ?>
+                            </p>
+
+                            <div class="card-footer">
+                                <a href="<?= BASE_URL ?>pages/portfolio.php?id=<?= $user['id'] ?? $user['user_id'] ?? '' ?>" class="btn-portfolio">Visitez mon portfolio</a>
+                                <div class="links">
+                                    <a href="mailto:<?= htmlspecialchars($user['email']) ?>">Contact</a>
+                                </div>
                             </div>
                         </div>
-
-                        <p class="desc">
-                            <?= htmlspecialchars($user['goal'] ?? 'Pas d\'objectif professionnel spécifié.') ?>
-                        </p>
-
-                        <div class="card-footer">
-                            <a href="#" class="btn-portfolio">Visitez mon portfolio</a>
-                            <div class="links">
-                                <a href="mailto:<?= htmlspecialchars($user['email']) ?>">Contact</a>
-                            </div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        </div>
-    </section>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+        </section>
     </main>

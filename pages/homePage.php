@@ -1,22 +1,21 @@
-<?php 
+<?php
 session_start();
 require_once '../database.php';
-require_once '../repository/UserRepository.php';
+
+// Récupérer la liste des portfolios créés par les utilisateurs
+// On joint la table portfolio avec users pour obtenir les informations de base
+$stmt = $pdo->prepare("
+    SELECT p.portfolio_id as id, p.user_name as name, u.formation 
+    FROM portfolio p
+    JOIN users u ON p.user_id = u.id
+    ORDER BY p.portfolio_id DESC
+");
+$stmt->execute();
+$portfolios = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $site_name = "Portfolia";
 $layoutTitle = "Accueil - " . $site_name;
+$template = 'homePage'; 
 
-$userRepo = new UserRepository($pdo);
-
-// 1. Récupérer la formation choisie dans le filtre (via l'URL en GET)
-$selected_formation = $_GET['formation'] ?? '';
-
-// 2. Récupérer les options uniques pour alimenter le menu déroulant du filtre
-$formations = $userRepo->getDistinctFormations();
-
-// 3. Récupérer la liste des utilisateurs correspondants au filtre
-$users = $userRepo->findAllWithPortfolio($selected_formation);
-
-$template = 'homePage';
-require '../layout/layout.phtml'; // Le layout est appelé en DERNIER une fois les données prêtes
+require '../layout/layout.phtml';
 ?>

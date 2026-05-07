@@ -1,0 +1,55 @@
+<main style="padding: 40px; max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="font-size: 2.2rem; color: #2d3748;">Modifier le projet</h1>
+        <a href="dashboard.php" class="btn btn-outline" style="padding: 10px 20px; font-size: 0.95rem; border-radius: 15px; text-decoration: none;">Annuler</a>
+    </div>
+
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <?php if (!empty($error)): ?>
+            <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 15px; border-radius: 10px; color: #b91c1c; margin-bottom: 25px; font-weight: 600;">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="editProject.php?id=<?= ($project['project_id'] ?? '') ?>" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+            
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Titre du projet <span style="color: #ef4444;">*</span></label>
+                <input type="text" name="title" value="<?= htmlspecialchars($project['title'] ?? '') ?>" required style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; font-size: 1rem; font-family: 'Inter', sans-serif;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Description détaillée <span style="color: #ef4444;">*</span></label>
+                <textarea name="description" required style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; height: 150px; resize: vertical; font-size: 1rem; font-family: 'Inter', sans-serif;"><?= htmlspecialchars($project['description'] ?? '') ?></textarea>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Contraintes particulières</label>
+                <textarea name="constraints" style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; height: 100px; resize: vertical; font-size: 1rem; font-family: 'Inter', sans-serif;"><?= htmlspecialchars($project['constraints'] ?? '') ?></textarea>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Technologies utilisées</label>
+                <input type="text" name="technologies" value="<?= htmlspecialchars($project['technologies'] ?? '') ?>" placeholder="Ex: PHP, MySQL, React, CSS..." style="width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; font-size: 1rem; font-family: 'Inter', sans-serif;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Image actuelle</label>
+                <?php if (!empty($project['image'])): ?>
+                    <img src="<?= BASE_URL . htmlspecialchars($project['image']) ?>" alt="Aperçu" style="width: 200px; height: 120px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; display: block;">
+                <?php else: ?>
+                    <p style="font-size: 0.9rem; color: #94a3b8; margin-bottom: 10px;">Aucune image associée.</p>
+                <?php endif; ?>
+                
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Remplacer l'image (optionnel)</label>
+                <input type="file" name="image" accept="image/*" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px dashed #94a3b8; background: #f1f5f9; cursor: pointer; font-family: 'Inter', sans-serif;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Lien du projet (GitHub, GitLab, Site web...)</label>
+                <input type="url" name="project_link" value="<?= htmlspecialchars($project['project_link'] ?? '') ?>" placeholder="https://..." style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+            </div>
+
+            <button type="submit" class="btn btn-solid" style="margin-top: 15px; padding: 15px; border-radius: 15px; border: none; cursor: pointer; font-size: 1.1rem; text-align: center; width: 100%;">Mettre à jour le projet</button>
+        </form>
+    </div>
+</main>

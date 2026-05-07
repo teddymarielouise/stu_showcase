@@ -1,0 +1,49 @@
+<main style="padding: 40px; max-width: 800px; margin: 0 auto;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+        <h1 style="font-size: 2.2rem; color: #2d3748;">Ajouter une compétence</h1>
+        <a href="dashboard.php" class="btn btn-outline" style="padding: 10px 20px; font-size: 0.95rem; border-radius: 15px; text-decoration: none;">Retour</a>
+    </div>
+
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <?php if (!empty($error)): ?>
+            <div style="background: #fef2f2; color: #b91c1c; padding: 12px; border-radius: 10px; margin-bottom: 20px;">
+                <?= htmlspecialchars($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <form action="addSkill.php" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Catégorie</label>
+                    <input type="text" name="category" placeholder="Ex: Développement Web, Langages..." required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Nom de la compétence</label>
+                    <input type="text" name="competence_name" placeholder="Ex: HTML5, JavaScript, Cisco..." required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+                </div>
+            </div>
+
+            <fieldset style="border: 1px solid #e2e8f0; padding: 20px; border-radius: 12px; margin-top: 10px;">
+                <legend style="color: #8b5cf6; font-weight: 700; padding: 0 10px;">Design de l'icône (Optionnel)</legend>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Classe FontAwesome (ex: fab fa-html5)</label>
+                        <input type="text" name="icon_class" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Couleur de l'icône (ex: #E34F26)</label>
+                        <input type="text" name="icon_color" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+                    </div>
+                </div>
+                
+                <div style="margin-top: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">OU Image personnalisée (ex: logo Cisco)</label>
+                    <input type="file" name="image" accept="image/*" style="width: 100%; padding: 10px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc;">
+                </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn-solid" style="padding: 15px; border-radius: 12px; font-size: 1.1rem; margin-top: 10px;">Ajouter la compétence</button>
+        </form>
+    </div>
+</main>

@@ -1,0 +1,38 @@
+<main style="padding: 40px; max-width: 800px; margin: 0 auto;">
+    <h1 style="font-size: 2.2rem; color: #2d3748; margin-bottom: 30px;">Nouveau Projet</h1>
+
+    <div style="background: white; padding: 40px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+        <form action="addProject.php" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Titre du projet</label>
+                <input type="text" name="title" required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Illustration (Image)</label>
+                <input type="file" name="image" accept="image/*" style="width: 100%; padding: 10px; border: 1px dashed #cbd5e1; border-radius: 10px; background: #f8fafc;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Technologies (séparées par des virgules)</label>
+                <input type="text" name="technologies" placeholder="ex: PHP, MySQL, CSS" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Description</label>
+                <textarea name="description" required style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; height: 120px; resize: vertical;"></textarea>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Contraintes techniques</label>
+                <textarea name="constraints" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; height: 80px; resize: vertical;"></textarea>
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568;">Lien du projet (GitHub, GitLab, Site web...)</label>
+                <input type="url" name="project_link" placeholder="https://..." style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc;">
+            </div>
+
+            <button type="submit" class="btn btn-solid" style="padding: 15px; border-radius: 12px; font-size: 1.1rem;">Publier le projet</button>
+        </form>
+    </div>
+</main>

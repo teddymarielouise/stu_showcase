@@ -32,17 +32,15 @@ class UserRepository {
             'role'     => 1 // Affectation d'un rôle par défaut pour éviter le bug SQL NOT NULL
         ]);
     }
-}
 
+    public function getDistinctFormations(): array {
+        $stmt = $this->pdo->prepare("SELECT DISTINCT formation FROM users WHERE formation IS NOT NULL AND formation != ''");
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+    }
 
-// Récupérer toutes les formations uniques et non vides existantes en BDD
-public function getDistinctFormations(): array {
-    $stmt = $this->pdo->query("SELECT DISTINCT formation FROM users WHERE formation IS NOT NULL AND formation != ''");
-    return $stmt->fetchAll(PDO::FETCH_COLUMN);
-}
-
-// Récupérer les utilisateurs (filtrés ou non par formation)
-public function findAllWithPortfolio(string $formation = ''): array {
+    // Récupérer les utilisateurs (filtrés ou non par formation)
+    public function findAllWithPortfolio(string $formation = ''): array {
     $sql = "SELECT * FROM users WHERE formation IS NOT NULL AND formation != ''";
     $params = [];
 
@@ -55,4 +53,5 @@ public function findAllWithPortfolio(string $formation = ''): array {
     $stmt = $this->pdo->prepare($sql);
     $stmt->execute($params);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 }

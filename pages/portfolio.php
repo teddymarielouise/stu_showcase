@@ -2,7 +2,6 @@
 session_start();
 require_once '../database.php';
 
-// Récupérer l'ID de l'utilisateur pour le portfolio à afficher
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     header('Location: homePage.php');
     exit();
@@ -10,7 +9,6 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 
 $user_id = (int) $_GET['id'];
 
-// 1. Récupérer les infos de l'utilisateur
 $stmtUser = $pdo->prepare("SELECT firstName, lastName, formation, goal FROM users WHERE id = ?");
 $stmtUser->execute([$user_id]);
 $user = $stmtUser->fetch(PDO::FETCH_ASSOC);
@@ -20,35 +18,55 @@ if (!$user) {
     exit();
 }
 
-// 2. Récupérer les détails du portfolio
 $stmtPort = $pdo->prepare("SELECT * FROM portfolio WHERE user_id = ?");
 $stmtPort->execute([$user_id]);
-$portfolio = $stmtPort->fetch(PDO::FETCH_ASSOC);
+$portfolioData = $stmtPort->fetch(PDO::FETCH_ASSOC);
 
-// 3. Récupérer l'image de profil
+if ($portfolioData === false) {
+    $portfolioData = [];
+}
+
+$portfolio = array_merge($user, $portfolioData);
+if (!isset($portfolio['user_id'])) {
+    $portfolio['user_id'] = $user_id;
+}
+
 $stmtImg = $pdo->prepare("SELECT image_path FROM image WHERE user_id = ? LIMIT 1");
 $stmtImg->execute([$user_id]);
-$profile_pic = $stmtImg->fetch();
+$profileImage = $stmtImg->fetch(PDO::FETCH_ASSOC);
+if ($profileImage === false) {
+    $profileImage = [];
+}
 
-// 4. Récupérer les liens sociaux
-$portfolio_id = $portfolio['portfolio_id'] ?? 0;
-$stmtLinks = $pdo->prepare("SELECT * FROM link WHERE portfolio_id = ?");
-$stmtLinks->execute([$portfolio_id]);
-$links = $stmtLinks->fetchAll(PDO::FETCH_ASSOC);
+$portfolio_id = $portfolioData['portfolio_id'] ?? 0;
+$links = [];
+if ($portfolio_id) {
+    $stmtLinks = $pdo->prepare("SELECT * FROM link WHERE portfolio_id = ?");
+    $stmtLinks->execute([$portfolio_id]);
+    $links = $stmtLinks->fetchAll(PDO::FETCH_ASSOC);
+}
 
-// 5. Récupérer les projets
 $stmtProj = $pdo->prepare("SELECT * FROM projects WHERE user_id = ? ORDER BY project_id DESC");
 $stmtProj->execute([$user_id]);
 $projects = $stmtProj->fetchAll(PDO::FETCH_ASSOC);
 
-// 6. Récupérer les expériences
 $stmtExp = $pdo->prepare("SELECT * FROM experiences WHERE user_id = ? ORDER BY start_date DESC");
 $stmtExp->execute([$user_id]);
 $experiences = $stmtExp->fetchAll(PDO::FETCH_ASSOC);
 
+$stmtSkills = $pdo->prepare("SELECT * FROM skills WHERE user_id = ? ORDER BY category, competence_name");
+$stmtSkills->execute([$user_id]);
+$skills = $stmtSkills->fetchAll(PDO::FETCH_ASSOC);
+
+$stmtCert = $pdo->prepare("SELECT * FROM certificates WHERE user_id = ? ORDER BY cert_id DESC");
+$stmtCert->execute([$user_id]);
+$certificates = $stmtCert->fetchAll(PDO::FETCH_ASSOC);
+
 $site_name = "Portfolia";
 $layoutTitle = "Portfolio de " . htmlspecialchars($user['firstName'] . ' ' . $user['lastName']);
-$template = 'portfolioPage';
+
+$template = (!empty($portfolioData['template_theme']))
+    ? $portfolioData['template_theme']
+    : 'portfolioPage';
 
 require '../layout/layout.phtml';
-?>

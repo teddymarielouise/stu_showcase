@@ -1,0 +1,164 @@
+<main style="max-width: 1100px; margin: 0 auto; padding: 40px 20px;">
+    <section style="display: flex; align-items: center; gap: 50px; background: linear-gradient(135deg, #1f3c95, #ac8aef); border-radius: 30px; padding: 50px; color: white; margin-bottom: 60px; flex-wrap: wrap;">
+        <div style="flex-shrink: 0;">
+            <?php if (!empty($profileImage) && file_exists('../' . $profileImage['image_path'])): ?>
+                <img src="<?= BASE_URL . htmlspecialchars($profileImage['image_path']) ?>" alt="Profile Picture" style="width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,0.4);">
+            <?php else: ?>
+                <div style="width: 160px; height: 160px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 4rem; font-weight: 800; border: 4px solid rgba(255,255,255,0.4);">
+                    <?= strtoupper(substr($portfolio['firstName'] ?? 'U', 0, 1)) ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        <div style="flex: 1; min-width: 200px;">
+            <h1 style="font-size: 2.8rem; margin: 0 0 10px 0; font-weight: 800;">
+                <?= htmlspecialchars(isset($portfolio['user_name']) ? $portfolio['user_name'] : (($portfolio['firstName'] ?? '') . ' ' . ($portfolio['lastName'] ?? ''))) ?>
+            </h1>
+            <p style="font-size: 1.1rem; opacity: 0.9; margin: 0 0 15px 0; font-weight: 600;">
+                <?= htmlspecialchars($portfolio['formation'] ?? '') ?>
+                <?php if (!empty($portfolio['goal'])): ?> — <?= htmlspecialchars($portfolio['goal']) ?><?php endif; ?>
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <?php foreach ($links ?? [] as $link): ?>
+                    <a href="<?= htmlspecialchars($link['url']) ?>" target="_blank" style="background: rgba(255,255,255,0.2); color: white; padding: 7px 18px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: 0.2s; backdrop-filter: blur(4px);">
+                        <?= htmlspecialchars($link['type']) ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
+    <?php if (!empty($portfolio['description'])): ?>
+    <section style="margin-bottom: 60px;">
+        <h2 style="font-size: 1.8rem; color: #1f3c95; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #c4b5fd;">À propos</h2>
+        <p style="line-height: 1.8; color: #4a5568; font-size: 1.05rem;"><?= nl2br(htmlspecialchars($portfolio['description'])) ?></p>
+    </section>
+    <?php endif; ?>
+
+    <?php if (!empty($experiences)): ?>
+    <section style="margin-bottom: 60px;">
+        <h2 style="font-size: 1.8rem; color: #1f3c95; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #c4b5fd;">Expériences</h2>
+        <div style="position: relative; padding-left: 30px; border-left: 3px solid #e9d5ff; display: flex; flex-direction: column; gap: 30px;">
+            <?php foreach ($experiences as $exp): ?>
+                <div style="position: relative;">
+                    <div style="position: absolute; left: -39px; top: 4px; width: 14px; height: 14px; background: #8b5cf6; border-radius: 50%; border: 3px solid white; box-shadow: 0 0 0 3px #c4b5fd;"></div>
+                    <h3 style="color: #2d3748; margin: 0 0 4px 0; font-size: 1.1rem;"><?= htmlspecialchars($exp['position']) ?> — <?= htmlspecialchars($exp['company_name']) ?></h3>
+                    <p style="font-size: 0.85rem; color: #a0aec0; margin: 0 0 8px 0;"><?= htmlspecialchars($exp['start_date']) ?> — <?= !empty($exp['end_date']) ? htmlspecialchars($exp['end_date']) : "Aujourd'hui" ?></p>
+                    <?php if (!empty($exp['description'])): ?>
+                        <p style="color: #4a5568; line-height: 1.6; margin: 0;"><?= nl2br(htmlspecialchars($exp['description'])) ?></p>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <!-- Projets -->
+    <?php if (!empty($projects)): ?>
+    <section style="margin-bottom: 60px;">
+        <h2 style="font-size: 1.8rem; color: #1f3c95; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #c4b5fd;">Projets</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+            <?php foreach ($projects as $project): ?>
+                <div style="background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.07); display: flex; flex-direction: column; transition: 0.3s;">
+                    <?php if (!empty($project['image'])): ?>
+                        <img src="<?= BASE_URL . htmlspecialchars($project['image']) ?>" alt="<?= htmlspecialchars($project['title']) ?>" style="width: 100%; height: 160px; object-fit: cover;">
+                    <?php else: ?>
+                        <div style="width: 100%; height: 160px; background: linear-gradient(135deg, #ede9fe, #c4b5fd); display: flex; align-items: center; justify-content: center; color: #8b5cf6; font-size: 2.5rem;">◆</div>
+                    <?php endif; ?>
+                    <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #2d3748; margin: 0 0 10px 0;"><?= htmlspecialchars($project['title']) ?></h3>
+                        <p style="color: #718096; font-size: 0.9rem; line-height: 1.5; flex: 1;"><?= htmlspecialchars(substr($project['description'], 0, 110)) ?>...</p>
+                        <a href="project.php?id=<?= $project['project_id'] ?>" style="display: inline-block; margin-top: 15px; background: #8b5cf6; color: white; padding: 8px 18px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; font-weight: 600; align-self: flex-start;">Voir le projet →</a>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <!-- Compétences -->
+    <?php if (!empty($skills)): ?>
+    <section style="margin-bottom: 60px;">
+        <h2 style="font-size: 1.8rem; color: #1f3c95; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #c4b5fd;">Compétences</h2>
+        <?php
+        $skillsByCategory = [];
+        foreach ($skills as $skill) {
+            $cat = $skill['category'] ?? 'Général';
+            $skillsByCategory[$cat][] = $skill;
+        }
+        ?>
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <?php foreach ($skillsByCategory as $category => $categorySkills): ?>
+                <div>
+                    <p style="font-size: 0.85rem; font-weight: 700; color: #8b5cf6; text-transform: uppercase; letter-spacing: 0.07em; margin: 0 0 10px 0;"><?= htmlspecialchars($category) ?></p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <?php foreach ($categorySkills as $skill): ?>
+                            <span style="background: #f5f3ff; border: 1px solid #ddd6fe; color: #5b21b6; padding: 7px 16px; border-radius: 50px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 7px;">
+                                <?php if (!empty($skill['icon_class'])): ?>
+                                    <i class="<?= htmlspecialchars($skill['icon_class']) ?>" style="<?= !empty($skill['icon_color']) ? 'color:' . htmlspecialchars($skill['icon_color']) : '' ?>"></i>
+                                <?php elseif (!empty($skill['image_path'])): ?>
+                                    <img src="<?= BASE_URL . htmlspecialchars($skill['image_path']) ?>" style="width: 18px; height: 18px; object-fit: contain;">
+                                <?php endif; ?>
+                                <?= htmlspecialchars($skill['competence_name']) ?>
+                            </span>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <!-- Certificats -->
+    <?php if (!empty($certificates)): ?>
+    <section style="margin-bottom: 60px;">
+        <h2 style="font-size: 1.8rem; color: #1f3c95; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 3px solid #c4b5fd;">Certificats</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+            <?php foreach ($certificates as $cert): ?>
+                <div style="background: white; border-radius: 15px; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); border: 1px solid #ede9fe;">
+                    <?php if (!empty($cert['image_path'])): ?>
+                        <img src="<?= BASE_URL . htmlspecialchars($cert['image_path']) ?>" style="width: 100%; height: 100px; object-fit: contain; margin-bottom: 12px;">
+                    <?php endif; ?>
+                    <h4 style="color: #2d3748; margin: 0 0 6px 0; font-size: 0.95rem;"><?= htmlspecialchars($cert['title']) ?></h4>
+                    <?php if (!empty($cert['description'])): ?>
+                        <p style="font-size: 0.82rem; color: #718096; margin: 0;"><?= htmlspecialchars($cert['description']) ?></p>
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <!-- Contact -->
+    <section id="contact" style="background: linear-gradient(135deg, #1f3c95, #ac8aef); padding: 50px 40px; border-radius: 30px; color: white;">
+        <h2 style="margin-bottom: 25px; text-align: center; font-size: 2rem;">Me contacter</h2>
+
+        <?php if (isset($_SESSION['contact_success'])): ?>
+            <div style="background: rgba(255,255,255,0.2); padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+                <?= htmlspecialchars($_SESSION['contact_success']) ?>
+            </div>
+            <?php unset($_SESSION['contact_success']); ?>
+        <?php endif; ?>
+
+        <?php if (isset($_SESSION['contact_error'])): ?>
+            <div style="background: rgba(255,0,0,0.2); padding: 15px; border-radius: 10px; text-align: center; margin-bottom: 20px;">
+                <?= htmlspecialchars($_SESSION['contact_error']) ?>
+            </div>
+            <?php unset($_SESSION['contact_error']); ?>
+        <?php endif; ?>
+
+        <form action="processContact.php" method="POST" style="max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 15px;">
+            <input type="hidden" name="target_user_id" value="<?= $portfolio['user_id'] ?? '' ?>">
+            <input type="hidden" name="portfolio_id" value="<?= htmlspecialchars($portfolio['portfolio_id'] ?? '') ?>">
+
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600;">Votre Email</label>
+                <input type="email" name="sender_email" required style="width: 100%; padding: 12px 15px; border-radius: 10px; border: none; outline: none; font-family: 'Inter', sans-serif; font-size: 1rem;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 6px; font-weight: 600;">Message</label>
+                <textarea name="message" required style="width: 100%; padding: 12px 15px; border-radius: 10px; border: none; outline: none; height: 130px; resize: none; font-family: 'Inter', sans-serif; font-size: 1rem;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-solid" style="background: white; color: #1f3c95; border: none; cursor: pointer; align-self: center; padding: 12px 35px; font-weight: 700;">Envoyer →</button>
+        </form>
+    </section>
+</main>

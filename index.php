@@ -1,10 +1,17 @@
 <?php
 session_start();
-require_once 'database.php'; // Connexion BDD globale
+require_once 'database.php';
+require_once 'repository/UserRepository.php';
 
-$site_name = "Portfolia";
+$userRepo = new UserRepository($pdo);
+
+$selected_formation = trim($_GET['formation'] ?? '');
+
+$formations = $userRepo->getDistinctFormations();
+$users      = $userRepo->findAllWithPortfolio($selected_formation);
+
+$site_name   = "Portfolia";
 $layoutTitle = "Accueil - " . $site_name;
-$template = 'homePage'; // Le chemin vers le contenu
+$template    = 'homePage';
 
-require 'layout/layout.phtml'; // On appelle le layout qui inclura homePage.phtml
-?>
+require 'layout/layout.phtml';

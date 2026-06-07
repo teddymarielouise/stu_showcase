@@ -22,18 +22,18 @@ body {
 }
 
 .main-header {
-    display: flex; /* Active le mode Flexbox */
-    justify-content: space-between; /* Pousse les éléments aux deux extrémités */
-    align-items: center; /* Aligne verticalement le logo et le bouton */
-    width: 100%; /* S'assure que le header prend tout l'écran */
-    padding: 15px 40px; /* Conserve vos marges internes */
-    box-sizing: border-box; /* Évite que le padding n'agrandisse la largeur au-delà de 100% */
+    display: flex; 
+    justify-content: space-between;
+    align-items: center; 
+    width: 100%; 
+    padding: 15px 40px; 
+    box-sizing: border-box; 
 }
 
 .logo-container {
     display: flex;
     align-items: center;
-    gap: 15px; /* Espace entre l'image du logo et le texte */
+    gap: 15px; 
 }
 
 .logo-img img {
@@ -395,14 +395,13 @@ footer nav a:hover {
 }
 
 
-/* --- Styles spécifiques à la page de login basés sur votre charte --- */
 
 .login-card {
-    background-color: #ac8aef; /* Utilisation du violet de votre dégradé */
+    background-color: #ac8aef;
     width: 100%;
     max-width: 500px;
     padding: 50px 40px;
-    border-radius: 40px; /* Arrondis larges comme sur l'image */
+    border-radius: 40px; 
     box-shadow: 0 20px 40px rgba(0,0,0,0.15);
     margin-bottom: 30px;
     z-index: 1;
@@ -423,7 +422,7 @@ footer nav a:hover {
 }
 
 .input-label {
-    background-color: #f1f5f9; /* Couleur claire tirée de vos cards */
+    background-color: #f1f5f9; 
     padding: 8px 25px;
     border-radius: 20px;
     font-size: 0.9rem;
@@ -438,7 +437,7 @@ footer nav a:hover {
     height: 45px;
     border: none;
     border-radius: 25px;
-    background-color: #cbd5e1; /* Gris bleuté harmonisé */
+    background-color: #cbd5e1; 
     padding: 0 20px;
     font-family: 'Inter', sans-serif;
     outline: none;
@@ -450,7 +449,7 @@ footer nav a:hover {
     cursor: pointer;
     margin-top: 10px;
     min-width: 180px;
-    background-color: #ba8cff; /* Couleur de votre .btn-login */
+    background-color: #ba8cff; 
 }
 
 .registration-section {
@@ -465,7 +464,7 @@ footer nav a:hover {
 }
 
 .signup-link {
-    background-color: #888; /* Respect de la couleur grise du bouton bas de l'image */
+    background-color: #888;
     color: white;
     border: none;
     padding: 15px 30px;
@@ -482,7 +481,6 @@ footer nav a:hover {
 }
 
 
-/* --- Base et Réinitialisation --- */
 * {
     margin: 0;
     padding: 0;
@@ -491,18 +489,17 @@ footer nav a:hover {
 }
 
 body {
-    background-color: #d4d9d97d; /* Gris bleuté clair */
+    background-color: #d4d9d97d; 
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* --- Header --- */
 header {
-    background: linear-gradient(90deg, #ac8aef, #1f3c95); /* Dégradé violet/bleu */
+    background: linear-gradient(90deg, #ac8aef, #1f3c95); 
     padding: 15px 40px;
     display: flex;
-    justify-content: flex-start; /* Aligner à gauche */
+    justify-content: flex-start;
     align-items: center;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
@@ -548,7 +545,6 @@ header {
     font-weight: 800;
 }
 
-/* --- Contenu Principal / Carte --- */
 .hero-register {
     flex-grow: 1;
     display: flex;
@@ -558,11 +554,11 @@ header {
 }
 
 .register-card {
-    background-color: #ac8aef; /* Violet clair */
+    background-color: #ac8aef;
     width: 100%;
-    max-width: 1000px; /* Carte plus large */
+    max-width: 1000px;
     padding: 50px;
-    border-radius: 60px; /* Très grands arrondis */
+    border-radius: 60px; 
     box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
 
@@ -573,7 +569,6 @@ header {
     align-items: flex-start;
 }
 
-/* --- Formulaire (gauche) --- */
 .form-container {
     flex: 1;
 }
@@ -592,11 +587,11 @@ header {
 
 .form-group input {
     width: 100%;
-    max-width: 450px; /* Limiter la largeur des inputs */
+    max-width: 450px;
     height: 45px;
     border: none;
-    border-radius: 10px; /* Arrondis normaux */
-    background-color: #f5f5f5; /* Gris très clair */
+    border-radius: 10px;
+    background-color: #f5f5f5;
     padding: 0 15px;
     font-family: 'Inter', sans-serif;
     outline: none;
@@ -625,10 +620,10 @@ header {
 .btn-continueOval {
     border: none;
     cursor: pointer;
-    background-color: #ba8cff; /* Couleur de votre .btn-login */
+    background-color: #ba8cff; 
     color: black;
     padding: 10px 40px;
-    border-radius: 50px; /* Ovale */
+    border-radius: 50px; 
     font-weight: 600;
     font-size: 1rem;
     transition: background 0.3s;
@@ -638,7 +633,6 @@ header {
     background-color: #a78bfa;
 }
 
-/* --- Zone d'image (droite) --- */
 .image-display-container {
     width: 350px;
     height: 450px;
@@ -651,7 +645,7 @@ header {
     width: 100%;
     height: 100%;
     background-color: white;
-    border-radius: 40px; /* Grands arrondis */
+    border-radius: 40px; 
     position: relative;
     overflow: hidden;
     box-shadow: 0 10px 20px rgba(0,0,0,0.1);
@@ -663,7 +657,7 @@ header {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, #add8e6, #e0f7fa); /* Bleu ciel */
+    background: linear-gradient(to bottom, #add8e6, #e0f7fa); 
 }
 
 .large-cloud {
@@ -683,11 +677,10 @@ header {
     left: 0;
     width: 100%;
     height: 120px;
-    background-color: #9ccc65; /* Vert collines */
+    background-color: #9ccc65; 
     border-radius: 40px 40px 0 0;
 }
 
-/* --- Footer --- */
 footer {
     background: linear-gradient(90deg, #ac8aef, #1f3c95);
     color: white;

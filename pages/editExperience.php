@@ -15,7 +15,6 @@ if (!$experience_id) {
     exit();
 }
 
-// Vérifier que l'expérience appartient bien à l'utilisateur
 $stmt = $pdo->prepare("SELECT * FROM experiences WHERE experience_id = ? AND user_id = ?");
 $stmt->execute([$experience_id, $user_id]);
 $experience = $stmt->fetch(PDO::FETCH_ASSOC);

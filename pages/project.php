@@ -9,7 +9,6 @@ if (!isset($_GET['id']) || empty($_GET['id'])) {
 
 $project_id = (int) $_GET['id'];
 
-// Récupérer les détails du projet et les informations du propriétaire
 $stmt = $pdo->prepare("SELECT p.*, u.firstName, u.lastName 
                        FROM projects p 
                        JOIN users u ON p.user_id = u.id 

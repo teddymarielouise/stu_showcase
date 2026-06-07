@@ -1,17 +1,112 @@
 <main style="padding: 40px; max-width: 1200px; margin: 0 auto;">
-    <header style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; border-bottom: 2px solid #f1f5f9; padding-bottom: 20px;">
-        <div>
-            <h1 style="font-size: 2.5rem; color: #2d3748; margin: 0;">Mon Tableau de bord</h1>
-            <p style="color: #718096; font-size: 1.1rem; margin-top: 5px;">Ravi de vous voir, <?= htmlspecialchars($user['firstName'] ?? '') ?> !</p>
-        </div>
-        <div style="display: flex; gap: 15px;">
-            <a href="portfolio.php?id=<?= ($user_id ?? '') ?>" class="btn btn-outline" style="padding: 12px 20px; text-decoration: none; border-radius: 12px; font-weight: 600;">Voir mon portfolio public</a>
-            <a href="editProfile.php" class="btn btn-solid" style="padding: 12px 20px; text-decoration: none; border-radius: 12px; font-weight: 600;">Modifier mon profil</a>
-        </div>
-    </header>
+<header style="
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:60px;
+    padding:35px 50px;
+    margin:20px 0 40px;
+    border-radius:20px;
+    flex-wrap:wrap;
+    background: linear-gradient(135deg, #a78bfa, #4338ca);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+">
+    
+    <div style="flex:1; min-width:350px;">
+        <h1 style="
+            font-size:2.5rem;
+            color:#2d3748;
+            margin:0 0 12px 0;
+            line-height:1.1;
+            font-weight:800;
+        ">
+            Mon Tableau de bord
+        </h1>
+
+        <p style="
+            color:#718096;
+            font-size:1.2rem;
+            margin:0;
+        ">
+            Ravi de vous voir, <?= htmlspecialchars($user['firstName'] ?? '') ?> !
+        </p>
+    </div>
+
+    <div style="
+        display:flex;
+        gap:20px;
+        flex-wrap:wrap;
+        align-items:center;
+    ">
+        <a href="portfolio.php?id=<?= ($user_id ?? '') ?>"
+           class="btn btn-outline"
+           style="
+                padding:16px 32px;
+                text-decoration:none;
+                border-radius:16px;
+                font-weight:700;
+                white-space:nowrap;
+           ">
+            Voir mon portfolio public
+        </a>
+
+        <a href="editProfile.php"
+           class="btn btn-solid"
+           style="
+                padding:16px 32px;
+                text-decoration:none;
+                border-radius:16px;
+                font-weight:700;
+                white-space:nowrap;
+           ">
+            Modifier mon profil
+        </a>
+    </div>
+
+</header>
 
     <div style="display: flex; flex-direction: column; gap: 50px;">
-        
+
+        <section id="messages">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+                <h2 style="font-size: 1.8rem; color: #2d3748;">
+                    Messages reçus
+                    <?php if (!empty($unreadCount)): ?>
+                        <span style="display: inline-block; background: #ef4444; color: white; font-size: 0.85rem; font-weight: 700; padding: 2px 10px; border-radius: 50px; margin-left: 10px; vertical-align: middle;"><?= (int)$unreadCount ?> non lu<?= $unreadCount > 1 ? 's' : '' ?></span>
+                    <?php endif; ?>
+                </h2>
+            </div>
+
+            <?php if (empty($messages)): ?>
+                <div style="background: #f8fafc; border: 2px dashed #cbd5e1; padding: 30px; text-align: center; border-radius: 20px; color: #94a3b8;">
+                    Aucun message reçu pour le moment
+                </div>
+            <?php else: ?>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <?php foreach ($messages as $msg): ?>
+                        <div style="background: <?= (int)$msg['is_read'] === 0 ? '#ede9fe' : 'white' ?>; padding: 20px 25px; border-radius: 15px; border: 1px solid <?= (int)$msg['is_read'] === 0 ? '#c4b5fd' : '#edf2f7' ?>; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                            <div style="flex: 1;">
+                                <p style="margin: 0 0 6px 0; font-weight: 700; color: #4a5568;">
+                                    <?= htmlspecialchars($msg['email']) ?>
+                                    <?php if ((int)$msg['is_read'] === 0): ?>
+                                        <span style="font-size: 0.75rem; background: #8b5cf6; color: white; padding: 2px 8px; border-radius: 50px; margin-left: 8px; font-weight: 600;">Nouveau</span>
+                                    <?php endif; ?>
+                                </p>
+                                <p style="margin: 0 0 8px 0; color: #2d3748; line-height: 1.5;"><?= nl2br(htmlspecialchars($msg['message'])) ?></p>
+                                <p style="margin: 0; font-size: 0.8rem; color: #a0aec0;"><?= htmlspecialchars($msg['created_at']) ?></p>
+                            </div>
+                            <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0;">
+                                <?php if ((int)$msg['is_read'] === 0): ?>
+                                    <a href="markMessageRead.php?id=<?= $msg['contact_id'] ?>" style="color: #8b5cf6; text-decoration: none; font-size: 0.85rem; font-weight: 600; white-space: nowrap;">Marquer lu</a>
+                                <?php endif; ?>
+                                <a href="deleteMessage.php?id=<?= $msg['contact_id'] ?>" onclick="return confirm('Supprimer ce message ?')" style="color: #ef4444; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Supprimer</a>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </section>
+
         <section>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
                 <h2 style="font-size: 1.8rem; color: #2d3748;">Mes Compétences</h2>
@@ -22,7 +117,7 @@
 
             <?php if (empty($skills)): ?>
                 <div style="background: #f8fafc; border: 2px dashed #cbd5e1; padding: 30px; text-align: center; border-radius: 20px; color: #94a3b8;">
-                    Aucune compétence ajoutée.
+                    Aucune compétence ajoutée
                 </div>
             <?php else: ?>
                 <div style="display: flex; flex-wrap: wrap; gap: 15px;">
@@ -47,7 +142,7 @@
 
             <?php if (empty($certificates)): ?>
                 <div style="background: #f8fafc; border: 2px dashed #cbd5e1; padding: 30px; text-align: center; border-radius: 20px; color: #94a3b8;">
-                    Aucun certificat ajouté.
+                    Aucun certificat ajouté
                 </div>
             <?php else: ?>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
@@ -74,7 +169,7 @@
 
             <?php if (empty($projects)): ?>
                 <div style="background: #f8fafc; border: 2px dashed #cbd5e1; padding: 40px; text-align: center; border-radius: 20px; color: #94a3b8;">
-                    Vous n'avez pas encore ajouté de projet.
+                    Vous n'avez pas encore ajouté de projet
                 </div>
             <?php else: ?>
                 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
@@ -109,7 +204,7 @@
 
             <?php if (empty($experiences)): ?>
                 <div style="background: #f8fafc; border: 2px dashed #cbd5e1; padding: 40px; text-align: center; border-radius: 20px; color: #94a3b8;">
-                    Aucune expérience renseignée.
+                    Aucune expérience renseignée
                 </div>
             <?php else: ?>
                 <div style="display: flex; flex-direction: column; gap: 15px;">

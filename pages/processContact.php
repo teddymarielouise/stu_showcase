@@ -8,7 +8,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sender_email = filter_input(INPUT_POST, 'sender_email', FILTER_VALIDATE_EMAIL);
     $message = trim($_POST['message'] ?? '');
 
-    // Validation basique
     if (!$target_user_id || !$portfolio_id || !$sender_email || empty($message)) {
         $_SESSION['contact_error'] = "Veuillez remplir tous les champs avec une adresse email valide.";
         $redirect_id = $portfolio_id ?: 1; 

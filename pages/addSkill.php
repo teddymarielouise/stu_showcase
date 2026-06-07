@@ -13,7 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $category = trim($_POST['category'] ?? 'Général');
     $competence_name = trim($_POST['competence_name'] ?? '');
     
-    // Si vous avez ajouté les colonnes pour les icônes (optionnel)
     $icon_class = trim($_POST['icon_class'] ?? '');
     $icon_color = trim($_POST['icon_color'] ?? '');
     $imagePath = null;
@@ -22,7 +21,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!empty($competence_name)) {
         
-        // Gestion d'une image personnalisée (ex: logo Cisco) si fournie
         if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
             $uploadDir = '../uploads/skills/';
             if (!is_dir($uploadDir)) mkdir($uploadDir, 0777, true);
@@ -32,12 +30,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        // On vérifie si les colonnes icon_class existent (requête adaptée selon votre choix)
         try {
             $stmt = $pdo->prepare("INSERT INTO skills (user_id, category, competence_name, icon_class, icon_color, image_path) VALUES (?, ?, ?, ?, ?, ?)");
             $stmt->execute([$user_id, $category, $competence_name, $icon_class, $icon_color, $imagePath]);
         } catch (PDOException $e) {
-            // Fallback si vous n'avez pas ajouté les colonnes d'icônes
             $stmt = $pdo->prepare("INSERT INTO skills (user_id, category, competence_name) VALUES (?, ?, ?)");
             $stmt->execute([$user_id, $category, $competence_name]);
         }

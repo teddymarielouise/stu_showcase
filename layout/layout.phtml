@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 </head>
 <body>
-<header class="main-header">
+<header class="main-header" style="background: linear-gradient(90deg, #ac8aef, #1f3c95);">
     <div class="logo-container">
         <div class="logo-img">
             <a href="<?= BASE_URL ?>index.php">
@@ -24,8 +24,9 @@
         </div>
     </div>
 
-    <div class="auth-container">
+    <div class="auth-container" style="display: flex; gap: 10px; align-items: center;">
         <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
+            <a href="<?= BASE_URL ?>pages/dashboard.php" class="btn-login" style="background-color: rgba(255,255,255,0.2);">Mon dashboard</a>
             <a href="<?= BASE_URL ?>pages/logoutPage.php" class="btn-login">Déconnexion</a>
         <?php else: ?>
             <a href="<?= BASE_URL ?>pages/loginPage.php" class="btn-login">Se connecter</a>
@@ -33,20 +34,19 @@
     </div>
 </header>
 
-<main>
-    <?php include __DIR__ . '/../pages/' . $template . '.phtml'; ?>
-</main>
+<?php include __DIR__ . '/../pages/' . $template . '.phtml'; ?>
 
 <footer>
     <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($site_name) ?></p>
     <nav>
         <a href="<?= BASE_URL ?>index.php">Accueil</a>
         <a href="<?= BASE_URL ?>index.php#portfolios">Portfolios</a>
-        <a href="<?= BASE_URL ?>index.php#contact">Contact</a>
         <?php if (isset($_SESSION['logged']) && $_SESSION['logged'] === true): ?>
-            <a href="<?= BASE_URL ?>pages/logoutPage.php" >Déconnexion</a>
+            <a href="<?= BASE_URL ?>pages/dashboard.php">Mon dashboard</a>
+            <a href="<?= BASE_URL ?>pages/logoutPage.php">Déconnexion</a>
         <?php else: ?>
-            <a href="<?= BASE_URL ?>pages/loginPage.php" >Se connecter</a>
+            <a href="<?= BASE_URL ?>pages/loginPage.php">Se connecter</a>
+            <a href="<?= BASE_URL ?>pages/registerPage.php">S'inscrire</a>
         <?php endif; ?>
     </nav>
 </footer>

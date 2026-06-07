@@ -15,7 +15,6 @@ if (!$experience_id) {
     exit();
 }
 
-// Vérifier la propriété de l'expérience avant la suppression
 $stmt = $pdo->prepare("DELETE FROM experiences WHERE experience_id = ? AND user_id = ?");
 $stmt->execute([$experience_id, $user_id]);
 

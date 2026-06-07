@@ -15,7 +15,6 @@ if (!$project_id) {
     exit();
 }
 
-// Vérifier que le projet appartient bien à l'utilisateur
 $stmt = $pdo->prepare("SELECT * FROM projects WHERE project_id = ? AND user_id = ?");
 $stmt->execute([$project_id, $user_id]);
 $project = $stmt->fetch(PDO::FETCH_ASSOC);
@@ -32,8 +31,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $description = trim($_POST['description'] ?? '');
     $technologies = trim($_POST['technologies'] ?? '');
     $constraints = trim($_POST['constraints'] ?? '');
-    $project_link = trim($_POST['project_link'] ?? ''); 
-    if (!empty($title) && !empty($description)) {
+    $project_link = trim($_POST['project_link'] ?? '');
+    $imagePath = null;
+
+    if (isset($_FILES['image']) && $_FILES['image']['error'] === UPLOAD_ERR_OK) {
+        $uploadDir = '../uploads/';
+        if (!is_dir($uploadDir)) {
+            mkdir($uploadDir, 0777, true);
+        }
+
+        $fileName = time() . '_' . preg_replace("/[^a-zA-Z0-9.]/", "_", basename($_FILES['image']['name']));
+        $targetFilePath = $uploadDir . $fileName;
+
+        if (move_uploaded_file($_FILES['image']['tmp_name'], $targetFilePath)) {
+            if (!empty($project['image']) && file_exists('../' . $project['image'])) {
+                unlink('../' . $project['image']);
+            }
+            $imagePath = 'uploads/' . $fileName;
+        } else {
+            $error = "Erreur lors du téléchargement de l'image.";
+        }
+    }
+
+    if (empty($error) && !empty($title) && !empty($description)) {
         if ($imagePath) {
             $updateStmt = $pdo->prepare("UPDATE projects SET title = ?, description = ?, image = ?, technologies = ?, constraints = ?, project_link = ? WHERE project_id = ? AND user_id = ?");
             $updateStmt->execute([$title, $description, $imagePath, $technologies, $constraints, $project_link, $project_id, $user_id]);
@@ -43,13 +63,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         header('Location: dashboard.php');
         exit();
-    } else {
+    } elseif (empty($error)) {
         $error = "Le titre et la description sont obligatoires.";
     }
 }
+
 $site_name = "Portfolia";
 $layoutTitle = "Modifier le projet - " . $site_name;
-$template = 'editProjectPage'; 
+$template = 'editProjectPage';
 
 require '../layout/layout.phtml';
-?>

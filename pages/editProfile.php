@@ -11,7 +11,6 @@ $user_id = $_SESSION['user_id'];
 $error = '';
 $success = '';
 
-// Récupération des données actuelles
 $stmtUser = $pdo->prepare("SELECT * FROM users WHERE id = ?");
 $stmtUser->execute([$user_id]);
 $user = $stmtUser->fetch(PDO::FETCH_ASSOC);
@@ -36,11 +35,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         $pdo->beginTransaction();
 
-        // 1. Mise à jour de la table users
         $updUser = $pdo->prepare("UPDATE users SET firstName = ?, lastName = ?, formation = ?, goal = ? WHERE id = ?");
         $updUser->execute([$firstName, $lastName, $formation, $goal, $user_id]);
 
-        // 2. Mise à jour ou création du portfolio
         if ($portfolio) {
         $updPort = $pdo->prepare("UPDATE portfolio SET user_name = ?, short_description = ?, description = ?, template_theme = ? WHERE user_id = ?");
         $updPort->execute([$firstName . ' ' . $lastName, $short_description, $description, $template_theme, $user_id]);            $portfolio_id = $portfolio['portfolio_id'];
@@ -50,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $portfolio_id = $pdo->lastInsertId();
         }
 
-        // 3. Gestion de la photo de profil
         if (isset($_FILES['profile_pic']) && $_FILES['profile_pic']['error'] === UPLOAD_ERR_OK) {
             $uploadDir = '../uploads/profiles/';
             if (!is_dir($uploadDir)) {
@@ -78,7 +74,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        // 4. Gestion des liens (Simple : on supprime et on recrée pour cet exemple)
         $pdo->prepare("DELETE FROM link WHERE portfolio_id = ?")->execute([$portfolio_id]);
         if (isset($_POST['links']) && is_array($_POST['links'])) {
             $insLink = $pdo->prepare("INSERT INTO link (portfolio_id, url, type) VALUES (?, ?, ?)");

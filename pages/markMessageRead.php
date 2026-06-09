@@ -7,7 +7,7 @@ if (!isset($_SESSION['logged']) || $_SESSION['logged'] !== true) {
     exit();
 }
 
-$user_id = $_SESSION['user_id'];
+$user_id    = $_SESSION['user_id'];
 $contact_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
 if (!$contact_id) {

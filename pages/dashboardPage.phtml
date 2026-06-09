@@ -1,78 +1,26 @@
 <main style="padding: 40px; max-width: 1200px; margin: 0 auto;">
-<header style="
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:60px;
-    padding:35px 50px;
-    margin:20px 0 40px;
-    border-radius:20px;
-    flex-wrap:wrap;
-    background: linear-gradient(135deg, #a78bfa, #4338ca);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
-">
-    
-    <div style="flex:1; min-width:350px;">
-        <h1 style="
-            font-size:2.5rem;
-            color:#2d3748;
-            margin:0 0 12px 0;
-            line-height:1.1;
-            font-weight:800;
-        ">
-            Mon Tableau de bord
-        </h1>
 
-        <p style="
-            color:#718096;
-            font-size:1.2rem;
-            margin:0;
-        ">
-            Ravi de vous voir, <?= htmlspecialchars($user['firstName'] ?? '') ?> !
-        </p>
+    <div style="background: linear-gradient(135deg, #ac8aef, #1f3c95); border-radius: 25px; padding: 35px 40px; margin-bottom: 50px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+        <div>
+            <h1 style="font-size: 2.5rem; color: white; margin: 0;">Mon Tableau de bord</h1>
+            <p style="color: rgba(255,255,255,0.75); font-size: 1.1rem; margin-top: 8px;">Ravi de vous voir, <?= htmlspecialchars($user['firstName'] ?? '') ?> !</p>
+        </div>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="portfolio.php?id=<?= (int)($user_id ?? 0) ?>" style="background: rgba(255,255,255,0.15); color: white; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: 600; border: 2px solid rgba(255,255,255,0.3); backdrop-filter: blur(4px);">Voir mon portfolio public</a>
+            <a href="editProfile.php" style="background: white; color: #8b5cf6; padding: 12px 22px; border-radius: 12px; text-decoration: none; font-weight: 700;">Modifier mon profil</a>
+        </div>
     </div>
-
-    <div style="
-        display:flex;
-        gap:20px;
-        flex-wrap:wrap;
-        align-items:center;
-    ">
-        <a href="portfolio.php?id=<?= ($user_id ?? '') ?>"
-           class="btn btn-outline"
-           style="
-                padding:16px 32px;
-                text-decoration:none;
-                border-radius:16px;
-                font-weight:700;
-                white-space:nowrap;
-           ">
-            Voir mon portfolio public
-        </a>
-
-        <a href="editProfile.php"
-           class="btn btn-solid"
-           style="
-                padding:16px 32px;
-                text-decoration:none;
-                border-radius:16px;
-                font-weight:700;
-                white-space:nowrap;
-           ">
-            Modifier mon profil
-        </a>
-    </div>
-
-</header>
 
     <div style="display: flex; flex-direction: column; gap: 50px;">
 
         <section id="messages">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                <h2 style="font-size: 1.8rem; color: #2d3748;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.8rem; color: #2d3748; margin: 0;">
                     Messages reçus
                     <?php if (!empty($unreadCount)): ?>
-                        <span style="display: inline-block; background: #ef4444; color: white; font-size: 0.85rem; font-weight: 700; padding: 2px 10px; border-radius: 50px; margin-left: 10px; vertical-align: middle;"><?= (int)$unreadCount ?> non lu<?= $unreadCount > 1 ? 's' : '' ?></span>
+                        <span style="display: inline-block; background: #ef4444; color: white; font-size: 0.8rem; font-weight: 700; padding: 3px 11px; border-radius: 50px; margin-left: 10px; vertical-align: middle;">
+                            <?= (int)$unreadCount ?> non lu<?= $unreadCount > 1 ? 's' : '' ?>
+                        </span>
                     <?php endif; ?>
                 </h2>
             </div>
@@ -82,24 +30,28 @@
                     Aucun message reçu pour le moment
                 </div>
             <?php else: ?>
-                <div style="display: flex; flex-direction: column; gap: 15px;">
-                    <?php foreach ($messages as $msg): ?>
-                        <div style="background: <?= (int)$msg['is_read'] === 0 ? '#ede9fe' : 'white' ?>; padding: 20px 25px; border-radius: 15px; border: 1px solid <?= (int)$msg['is_read'] === 0 ? '#c4b5fd' : '#edf2f7' ?>; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <?php foreach ($messages as $msg): 
+                        $isUnread = (int)$msg['is_read'] === 0;
+                    ?>
+                        <div style="background: <?= $isUnread ? '#ede9fe' : 'white' ?>; padding: 20px 25px; border-radius: 15px; border: 1px solid <?= $isUnread ? '#c4b5fd' : '#edf2f7' ?>; display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
                             <div style="flex: 1;">
-                                <p style="margin: 0 0 6px 0; font-weight: 700; color: #4a5568;">
+                                <p style="margin: 0 0 6px 0; font-weight: 700; color: #4a5568; display: flex; align-items: center; gap: 8px;">
                                     <?= htmlspecialchars($msg['email']) ?>
-                                    <?php if ((int)$msg['is_read'] === 0): ?>
-                                        <span style="font-size: 0.75rem; background: #8b5cf6; color: white; padding: 2px 8px; border-radius: 50px; margin-left: 8px; font-weight: 600;">Nouveau</span>
+                                    <?php if ($isUnread): ?>
+                                        <span style="font-size: 0.72rem; background: #8b5cf6; color: white; padding: 2px 9px; border-radius: 50px; font-weight: 700;">Nouveau</span>
                                     <?php endif; ?>
                                 </p>
-                                <p style="margin: 0 0 8px 0; color: #2d3748; line-height: 1.5;"><?= nl2br(htmlspecialchars($msg['message'])) ?></p>
+                                <p style="margin: 0 0 8px 0; color: #2d3748; line-height: 1.6;"><?= nl2br(htmlspecialchars($msg['message'])) ?></p>
                                 <p style="margin: 0; font-size: 0.8rem; color: #a0aec0;"><?= htmlspecialchars($msg['created_at']) ?></p>
                             </div>
                             <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-end; flex-shrink: 0;">
-                                <?php if ((int)$msg['is_read'] === 0): ?>
-                                    <a href="markMessageRead.php?id=<?= $msg['contact_id'] ?>" style="color: #8b5cf6; text-decoration: none; font-size: 0.85rem; font-weight: 600; white-space: nowrap;">Marquer lu</a>
+                                <?php if ($isUnread): ?>
+                                    <a href="markMessageRead.php?id=<?= (int)$msg['contact_id'] ?>" style="color: #8b5cf6; text-decoration: none; font-size: 0.85rem; font-weight: 600; white-space: nowrap; background: #ede9fe; padding: 5px 12px; border-radius: 8px; border: 1px solid #c4b5fd;">✓ Marquer lu</a>
+                                <?php else: ?>
+                                    <span style="color: #a0aec0; font-size: 0.8rem; font-weight: 600;">Lu</span>
                                 <?php endif; ?>
-                                <a href="deleteMessage.php?id=<?= $msg['contact_id'] ?>" onclick="return confirm('Supprimer ce message ?')" style="color: #ef4444; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Supprimer</a>
+                                <a href="deleteMessage.php?id=<?= (int)$msg['contact_id'] ?>" onclick="return confirm('Supprimer ce message ?')" style="color: #ef4444; text-decoration: none; font-size: 0.85rem; font-weight: 600;">Supprimer</a>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -108,10 +60,10 @@
         </section>
 
         <section>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                <h2 style="font-size: 1.8rem; color: #2d3748;">Mes Compétences</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.8rem; color: #2d3748; margin: 0;">Mes Compétences</h2>
                 <a href="addSkill.php" style="color: #8b5cf6; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 5px;">
-                    <span style="font-size: 1.5rem;">+</span> Ajouter une compétence
+                    <span style="font-size: 1.4rem; line-height: 1;">+</span> Ajouter une compétence
                 </a>
             </div>
 
@@ -120,12 +72,25 @@
                     Aucune compétence ajoutée
                 </div>
             <?php else: ?>
-                <div style="display: flex; flex-wrap: wrap; gap: 15px;">
-                    <?php foreach ($skills as $skill): ?>
-                        <div style="background: white; padding: 10px 20px; border-radius: 50px; border: 1px solid #edf2f7; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
-                            <span style="color: #a0aec0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;"><?= htmlspecialchars($skill['category'] ?? 'Général') ?></span>
-                            <strong style="color: #4a5568;"><?= htmlspecialchars($skill['competence_name'] ?? '') ?></strong>
-                            <a href="deleteSkill.php?id=<?= $skill['skill_id'] ?>" onclick="return confirm('Supprimer ?')" style="color: #ef4444; margin-left: 10px; text-decoration: none; font-weight: bold;">×</a>
+                <?php
+                $skillsByCategory = [];
+                foreach ($skills as $skill) {
+                    $cat = $skill['category'] ?? 'Général';
+                    $skillsByCategory[$cat][] = $skill;
+                }
+                ?>
+                <div style="display: flex; flex-direction: column; gap: 18px;">
+                    <?php foreach ($skillsByCategory as $cat => $catSkills): ?>
+                        <div>
+                            <p style="font-size: 0.78rem; font-weight: 800; color: #8b5cf6; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 10px 4px;"><?= htmlspecialchars($cat) ?></p>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                <?php foreach ($catSkills as $skill): ?>
+                                    <div style="background: white; padding: 8px 18px; border-radius: 50px; border: 1px solid #edf2f7; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.04);">
+                                        <strong style="color: #4a5568; font-size: 0.95rem;"><?= htmlspecialchars($skill['competence_name'] ?? '') ?></strong>
+                                        <a href="deleteSkill.php?id=<?= (int)$skill['skill_id'] ?>" onclick="return confirm('Supprimer cette compétence ?')" style="color: #ef4444; text-decoration: none; font-weight: 700; font-size: 1rem; line-height: 1; margin-left: 4px;">×</a>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -133,10 +98,10 @@
         </section>
 
         <section>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                <h2 style="font-size: 1.8rem; color: #2d3748;">Mes Certificats</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.8rem; color: #2d3748; margin: 0;">Mes Certificats</h2>
                 <a href="addCertificate.php" style="color: #8b5cf6; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 5px;">
-                    <span style="font-size: 1.5rem;">+</span> Ajouter un certificat
+                    <span style="font-size: 1.4rem; line-height: 1;">+</span> Ajouter un certificat
                 </a>
             </div>
 
@@ -145,14 +110,16 @@
                     Aucun certificat ajouté
                 </div>
             <?php else: ?>
-                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px;">
                     <?php foreach ($certificates as $cert): ?>
-                        <div style="background: white; border-radius: 15px; border: 1px solid #edf2f7; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+                        <div style="background: white; border-radius: 15px; border: 1px solid #edf2f7; padding: 20px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04);">
                             <?php if (!empty($cert['image_path'])): ?>
-                                <img src="<?= BASE_URL . htmlspecialchars($cert['image_path']) ?>" style="width: 100%; height: 120px; object-fit: contain; margin-bottom: 15px;">
+                                <img src="<?= BASE_URL . htmlspecialchars($cert['image_path']) ?>" style="width: 100%; height: 110px; object-fit: contain; margin-bottom: 12px; border-radius: 8px;">
+                            <?php else: ?>
+                                <div style="width: 80px; height: 80px; background: #ede9fe; border-radius: 12px; margin-bottom: 12px; display: flex; align-items: center; justify-content: center; font-size: 2rem;">🏅</div>
                             <?php endif; ?>
-                            <h4 style="margin: 0; color: #2d3748;"><?= htmlspecialchars($cert['title'] ?? '') ?></h4>
-                            <a href="deleteCertificate.php?id=<?= $cert['cert_id'] ?>" onclick="return confirm('Supprimer ce certificat ?')" style="color: #ef4444; font-size: 0.9rem; text-decoration: none; margin-top: 15px;">Supprimer</a>
+                            <h4 style="margin: 0 0 12px 0; color: #2d3748; font-size: 0.95rem;"><?= htmlspecialchars($cert['title'] ?? '') ?></h4>
+                            <a href="deleteCertificate.php?id=<?= (int)$cert['cert_id'] ?>" onclick="return confirm('Supprimer ce certificat ?')" style="color: #ef4444; font-size: 0.85rem; text-decoration: none; font-weight: 600;">Supprimer</a>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -160,10 +127,10 @@
         </section>
 
         <section>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                <h2 style="font-size: 1.8rem; color: #2d3748;">Mes Projets</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.8rem; color: #2d3748; margin: 0;">Mes Projets</h2>
                 <a href="addProject.php" style="color: #8b5cf6; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 5px;">
-                    <span style="font-size: 1.5rem;">+</span> Ajouter un projet
+                    <span style="font-size: 1.4rem; line-height: 1;">+</span> Ajouter un projet
                 </a>
             </div>
 
@@ -178,15 +145,30 @@
                             <?php if (!empty($project['image'])): ?>
                                 <img src="<?= BASE_URL . htmlspecialchars($project['image']) ?>" style="width: 100%; height: 150px; object-fit: cover;">
                             <?php else: ?>
-                                <div style="width: 100%; height: 150px; background: #e2e8f0; display: flex; align-items: center; justify-content: center; color: #94a3b8;">Aucune image</div>
+                                <div style="width: 100%; height: 150px; background: linear-gradient(135deg, #ede9fe, #c4b5fd); display: flex; align-items: center; justify-content: center; color: #8b5cf6; font-size: 2.5rem;">◆</div>
                             <?php endif; ?>
                             <div style="padding: 20px; flex-grow: 1;">
-                                <h3 style="margin: 0 0 10px 0; color: #2d3748;"><?= htmlspecialchars($project['title'] ?? '') ?></h3>
-                                <p style="font-size: 0.9rem; color: #718096; line-height: 1.4;"><?= htmlspecialchars(mb_substr($project['description'] ?? '', 0, 80)) ?>...</p>
+                                <h3 style="margin: 0 0 8px 0; color: #2d3748; font-size: 1.05rem;"><?= htmlspecialchars($project['title'] ?? '') ?></h3>
+                                <p style="font-size: 0.88rem; color: #718096; line-height: 1.5; margin: 0 0 10px 0;"><?= htmlspecialchars(mb_substr($project['description'] ?? '', 0, 90)) ?>...</p>
+                                <?php if (!empty($project['technologies'])): ?>
+                                    <div style="display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px;">
+                                        <?php foreach (explode(',', $project['technologies']) as $tech): 
+                                            if (empty(trim($tech))) continue; ?>
+                                            <span style="background: #ede9fe; color: #6d28d9; padding: 3px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 600;"><?= htmlspecialchars(trim($tech)) ?></span>
+                                        <?php endforeach; ?>
+                                    </div>
+                                <?php endif; ?>
                             </div>
-                            <div style="padding: 15px 20px; background: #f8fafc; display: flex; justify-content: flex-end; gap: 10px; border-top: 1px solid #edf2f7;">
-                                <a href="editProject.php?id=<?= $project['project_id'] ?>" style="color: #4a5568; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Modifier</a>
-                                <a href="deleteProject.php?id=<?= $project['project_id'] ?>" onclick="return confirm('Supprimer ce projet ?')" style="color: #ef4444; text-decoration: none; font-size: 0.9rem; font-weight: 600;">Supprimer</a>
+                            <div style="padding: 12px 20px; background: #f8fafc; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #edf2f7;">
+                                <?php if (!empty($project['project_link'])): ?>
+                                    <a href="<?= htmlspecialchars($project['project_link']) ?>" target="_blank" style="color: #8b5cf6; text-decoration: none; font-size: 0.85rem; font-weight: 600;">🔗 Voir en ligne</a>
+                                <?php else: ?>
+                                    <span></span>
+                                <?php endif; ?>
+                                <div style="display: flex; gap: 12px;">
+                                    <a href="editProject.php?id=<?= (int)$project['project_id'] ?>" style="color: #4a5568; text-decoration: none; font-size: 0.88rem; font-weight: 600;">Modifier</a>
+                                    <a href="deleteProject.php?id=<?= (int)$project['project_id'] ?>" onclick="return confirm('Supprimer ce projet ?')" style="color: #ef4444; text-decoration: none; font-size: 0.88rem; font-weight: 600;">Supprimer</a>
+                                </div>
                             </div>
                         </div>
                     <?php endforeach; ?>
@@ -195,10 +177,10 @@
         </section>
 
         <section>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
-                <h2 style="font-size: 1.8rem; color: #2d3748;">Expériences</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="font-size: 1.8rem; color: #2d3748; margin: 0;">Expériences</h2>
                 <a href="addExperience.php" style="color: #8b5cf6; text-decoration: none; font-weight: 700; display: flex; align-items: center; gap: 5px;">
-                    <span style="font-size: 1.5rem;">+</span> Ajouter une expérience
+                    <span style="font-size: 1.4rem; line-height: 1;">+</span> Ajouter une expérience
                 </a>
             </div>
 
@@ -207,16 +189,19 @@
                     Aucune expérience renseignée
                 </div>
             <?php else: ?>
-                <div style="display: flex; flex-direction: column; gap: 15px;">
+                <div style="display: flex; flex-direction: column; gap: 12px;">
                     <?php foreach ($experiences as $exp): ?>
-                        <div style="background: white; padding: 20px; border-radius: 15px; border: 1px solid #edf2f7; display: flex; justify-content: space-between; align-items: center;">
+                        <div style="background: white; padding: 20px 25px; border-radius: 15px; border: 1px solid #edf2f7; border-left: 4px solid #8b5cf6; display: flex; justify-content: space-between; align-items: center; gap: 20px;">
                             <div>
-                                <h4 style="margin: 0; color: #2d3748;"><?= htmlspecialchars($exp['position'] ?? '') ?> @ <?= htmlspecialchars($exp['company_name'] ?? '') ?></h4>
-                                <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #a0aec0;"><?= htmlspecialchars($exp['start_date'] ?? '') ?> — <?= !empty($exp['end_date']) ? htmlspecialchars($exp['end_date']) : 'Aujourd\'hui' ?></p>
+                                <h4 style="margin: 0 0 4px 0; color: #2d3748; font-size: 1rem;"><?= htmlspecialchars($exp['position'] ?? '') ?> <span style="color: #8b5cf6;">@</span> <?= htmlspecialchars($exp['company_name'] ?? '') ?></h4>
+                                <p style="margin: 0; font-size: 0.82rem; color: #a0aec0;"><?= htmlspecialchars($exp['start_date'] ?? '') ?> — <?= !empty($exp['end_date']) ? htmlspecialchars($exp['end_date']) : "Aujourd'hui" ?></p>
+                                <?php if (!empty($exp['description'])): ?>
+                                    <p style="margin: 6px 0 0 0; font-size: 0.88rem; color: #718096; line-height: 1.4;"><?= htmlspecialchars(mb_substr($exp['description'], 0, 100)) ?>...</p>
+                                <?php endif; ?>
                             </div>
-                            <div style="display: flex; gap: 15px;">
-                                <a href="editExperience.php?id=<?= $exp['experience_id'] ?>" style="color: #4a5568; text-decoration: none; font-size: 0.9rem;">Modifier</a>
-                                <a href="deleteExperience.php?id=<?= $exp['experience_id'] ?>" onclick="return confirm('Supprimer cette expérience ?')" style="color: #ef4444; text-decoration: none; font-size: 0.9rem;">Supprimer</a>
+                            <div style="display: flex; gap: 12px; flex-shrink: 0;">
+                                <a href="editExperience.php?id=<?= (int)$exp['experience_id'] ?>" style="color: #4a5568; text-decoration: none; font-size: 0.88rem; font-weight: 600;">Modifier</a>
+                                <a href="deleteExperience.php?id=<?= (int)$exp['experience_id'] ?>" onclick="return confirm('Supprimer cette expérience ?')" style="color: #ef4444; text-decoration: none; font-size: 0.88rem; font-weight: 600;">Supprimer</a>
                             </div>
                         </div>
                     <?php endforeach; ?>
